@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:importantForAccessibility="noHideDescendants"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin">
+
+        <com.hush.focus.ui.design.javaport.SquircleFrameLayout
+            android:layout_width="96dp"
+            android:layout_height="64dp"
+            app:squircleFillColor="@color/surface1"
+            app:squircleRadius="16dp"
+            app:squircleStrokeWidth="0dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_16"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="148dp"
+                android:layout_height="12dp"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+
+            <View
+                android:layout_width="96dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_12"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin">
+
+        <com.hush.focus.ui.design.javaport.SquircleFrameLayout
+            android:layout_width="96dp"
+            android:layout_height="64dp"
+            app:squircleFillColor="@color/surface1"
+            app:squircleRadius="16dp"
+            app:squircleStrokeWidth="0dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_16"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="148dp"
+                android:layout_height="12dp"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+
+            <View
+                android:layout_width="96dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_12"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin">
+
+        <com.hush.focus.ui.design.javaport.SquircleFrameLayout
+            android:layout_width="96dp"
+            android:layout_height="64dp"
+            app:squircleFillColor="@color/surface1"
+            app:squircleRadius="16dp"
+            app:squircleStrokeWidth="0dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_16"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="148dp"
+                android:layout_height="12dp"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+
+            <View
+                android:layout_width="96dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_12"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin">
+
+        <com.hush.focus.ui.design.javaport.SquircleFrameLayout
+            android:layout_width="96dp"
+            android:layout_height="64dp"
+            app:squircleFillColor="@color/surface1"
+            app:squircleRadius="16dp"
+            app:squircleStrokeWidth="0dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_16"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="148dp"
+                android:layout_height="12dp"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+
+            <View
+                android:layout_width="96dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_12"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin">
+
+        <com.hush.focus.ui.design.javaport.SquircleFrameLayout
+            android:layout_width="96dp"
+            android:layout_height="64dp"
+            app:squircleFillColor="@color/surface1"
+            app:squircleRadius="16dp"
+            app:squircleStrokeWidth="0dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_16"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="148dp"
+                android:layout_height="12dp"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+
+            <View
+                android:layout_width="96dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_12"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin">
+
+        <com.hush.focus.ui.design.javaport.SquircleFrameLayout
+            android:layout_width="96dp"
+            android:layout_height="64dp"
+            app:squircleFillColor="@color/surface1"
+            app:squircleRadius="16dp"
+            app:squircleStrokeWidth="0dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_16"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="148dp"
+                android:layout_height="12dp"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+
+            <View
+                android:layout_width="96dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_12"
+                android:background="@drawable/ic_sounds_skeleton_bar" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

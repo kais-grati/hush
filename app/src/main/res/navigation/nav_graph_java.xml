@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_java"
+    app:startDestination="@id/timerFragment">
+
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.hush.focus.ui.onboarding.javaport.JavaOnboardingFragment"
+        android:label="@string/app_name">
+        <action
+            android:id="@+id/action_onboarding_to_timer"
+            app:destination="@id/timerFragment"
+            app:popUpTo="@id/onboardingFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/timerFragment"
+        android:name="com.hush.focus.ui.timer.javaport.JavaTimerFragment"
+        android:label="@string/nav_timer">
+        <action
+            android:id="@+id/action_timer_to_summary"
+            app:destination="@id/sessionSummaryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/soundsFragment"
+        android:name="com.hush.focus.ui.sounds.javaport.JavaSoundsFragment"
+        android:label="@string/nav_sounds">
+        <action
+            android:id="@+id/action_sounds_to_detail"
+            app:destination="@id/soundDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/soundDetailFragment"
+        android:name="com.hush.focus.ui.detail.javaport.JavaSoundDetailFragment"
+        android:label="@string/nav_sounds">
+        <argument
+            android:name="soundId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_soundDetail_to_summary"
+            app:destination="@id/sessionSummaryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/sessionSummaryFragment"
+        android:name="com.hush.focus.ui.summary.javaport.JavaSessionSummaryFragment"
+        android:label="@string/summary_title">
+        <argument
+            android:name="sessionId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.hush.focus.ui.history.javaport.JavaHistoryFragment"
+        android:label="@string/nav_history" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.hush.focus.ui.profile.javaport.JavaProfileFragment"
+        android:label="@string/nav_profile" />
+
+</navigation>

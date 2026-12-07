@@ -1,0 +1,71 @@
+package com.hush.focus.ui.history.javaport;
+
+import androidx.annotation.Nullable;
+
+import com.hush.focus.data.local.javaport.Session;
+
+import java.util.Objects;
+
+/** Java mirror of the Kotlin {@code HistoryRow} data class. */
+public final class HistoryRow {
+
+    private final Session session;
+    @Nullable
+    private final String soundName;
+
+    public HistoryRow(Session session, @Nullable String soundName) {
+        this.session = session;
+        this.soundName = soundName;
+    }
+
+    public Session getSession() {
+        return session;
+    }
+
+    @Nullable
+    public String getSoundName() {
+        return soundName;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof HistoryRow)) {
+            return false;
+        }
+        HistoryRow that = (HistoryRow) other;
+        return sameSession(session, that.session) && Objects.equals(soundName, that.soundName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(session.id, soundName);
+    }
+
+    static boolean sameSession(Session a, Session b) {
+        if (a == b) {
+            return true;
+        }
+        if (a == null || b == null) {
+            return false;
+        }
+        return a.id == b.id
+                && Objects.equals(a.soundId, b.soundId)
+                && a.startedAt == b.startedAt
+                && a.endedAt == b.endedAt
+                && a.plannedSec == b.plannedSec
+                && a.faceDownSec == b.faceDownSec
+                && a.awaySec == b.awaySec
+                && a.strikes == b.strikes
+                && a.graceReturns == b.graceReturns
+                && a.tokensUsed == b.tokensUsed
+                && a.penaltySec == b.penaltySec
+                && a.score == b.score
+                && a.xpEarned == b.xpEarned
+                && a.strict == b.strict
+                && a.completed == b.completed
+                && Objects.equals(a.note, b.note);
+    }
+}

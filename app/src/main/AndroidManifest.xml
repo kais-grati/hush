@@ -28,7 +28,7 @@
         android:theme="@style/Theme.Hush">
 
         <activity
-            android:name=".app.MainActivity"
+            android:name=".ui.javaport.JavaMainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
@@ -41,24 +41,24 @@
         </activity>
 
         <activity
-            android:name=".ui.login.LoginActivity"
+            android:name=".ui.login.javaport.JavaLoginActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.Hush"
             android:windowSoftInputMode="adjustResize" />
 
         <service
-            android:name=".session.FocusSessionService"
+            android:name=".session.javaport.FocusSessionService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
         <service
-            android:name=".data.sync.SyncJobService"
+            android:name=".data.sync.javaport.SyncJobService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <service
-            android:name=".data.sync.DailyMaintenanceJobService"
+            android:name=".data.sync.javaport.DailyMaintenanceJobService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
