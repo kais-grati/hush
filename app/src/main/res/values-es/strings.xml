@@ -460,4 +460,38 @@
         <item quantity="other">%d tokens disponibles</item>
     </plurals>
     <string name="timer_token_pause_sub">%1$s · vuelve a girarlo cuando quieras.</string>
+
+    <string name="notif_spotify_title">Spotify no se inició</string>
+    <string name="notif_spotify_text">Abre la app de Spotify una vez y vuelve a iniciar la sesión.</string>
+
+    <!-- Spotify -->
+    <string name="profile_setting_spotify">Spotify</string>
+    <string name="spotify_value_locked">Nivel %1$d</string>
+    <string name="spotify_value_connected">Conectado</string>
+    <string name="spotify_value_off">Sin conectar</string>
+    <string name="spotify_label">Spotify</string>
+    <string name="spotify_tagline">Tus listas, durante el enfoque.</string>
+    <string name="spotify_not_configured">Spotify no está configurado en esta versión.</string>
+    <string name="spotify_locked_banner">Se desbloquea en el nivel %1$d. Te quedan %2$d niveles.</string>
+    <string name="spotify_connect_hint">Hush controla la app de Spotify. Necesitas Spotify Premium y la app instalada.</string>
+    <string name="spotify_connecting">Esperando a Spotify…</string>
+    <string name="spotify_connect">Conectar Spotify</string>
+    <string name="spotify_connected_as">Conectado como %1$s</string>
+    <string name="spotify_free_warning">Esta cuenta puede ver listas, pero Hush no puede controlar Spotify Free.</string>
+    <string name="spotify_use_in_sessions">Usar Spotify en las sesiones</string>
+    <string name="spotify_playlists">Tus listas</string>
+    <string name="spotify_refresh">Actualizar</string>
+    <string name="spotify_no_playlists">No se encontraron listas.</string>
+    <string name="spotify_open_app">Abrir Spotify</string>
+    <string name="spotify_disconnect">Desconectar</string>
+    <string name="spotify_disconnect_title">¿Desconectar Spotify?</string>
+    <string name="spotify_disconnect_message">Hush dejará de controlar tu reproducción. Tus listas no se modifican.</string>
+    <string name="spotify_done">Listo</string>
+    <string name="spotify_app_missing">Spotify no está instalado.</string>
+    <string name="timer_spotify_sub">Tu lista · Spotify</string>
+    <string name="timer_running_spotify">%1$s, en Spotify</string>
+    <plurals name="spotify_track_count">
+        <item quantity="one">%d canción</item>
+        <item quantity="other">%d canciones</item>
+    </plurals>
 </resources>

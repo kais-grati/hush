@@ -24,18 +24,22 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.hush.focus.BuildConfig
+import com.hush.focus.HushApplication
 import com.hush.focus.R
 import com.hush.focus.data.local.AppSettings
 import com.hush.focus.data.local.Preset
 import com.hush.focus.data.repo.AchievementCatalog
 import com.hush.focus.data.repo.ClaimResult
+import com.hush.focus.data.repo.SpotifyRepository
 import com.hush.focus.databinding.FragmentProfileBinding
+import com.hush.focus.data.spotify.SpotifyState
 import com.hush.focus.share.ShareText
 import com.hush.focus.ui.design.Dimensions
 import com.hush.focus.ui.design.HushSheets
 import com.hush.focus.ui.design.HushSwitch
 import com.hush.focus.ui.design.SquircleButton
 import com.hush.focus.ui.design.SquircleFrameLayout
+import com.hush.focus.ui.design.SpotifySheet
 import com.hush.focus.ui.login.LoginActivity
 import kotlinx.coroutines.launch
 
@@ -50,6 +54,8 @@ class ProfileFragment : Fragment() {
     private lateinit var presetAdapter: PresetAdapter
     private lateinit var questRows: List<QuestRowViews>
     private var bindingSettings = false
+    private var latestLevel = 1
+    private var spotifyState = SpotifyState()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -80,6 +86,13 @@ class ProfileFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.uiState.collect { state -> render(state) } }
                 launch { viewModel.events.collect { event -> handleEvent(event) } }
+                launch {
+                    val container = (requireActivity().application as HushApplication).container
+                    container.spotifyRepository.state.collect { state ->
+                        spotifyState = state
+                        updateSpotifyRow()
+                    }
+                }
             }
         }
     }
@@ -166,12 +179,17 @@ class ProfileFragment : Fragment() {
         binding.strictRow.setOnClickListener { binding.strictSwitch.toggle() }
         binding.hapticsRow.setOnClickListener { binding.hapticsSwitch.toggle() }
         binding.soundRow.setOnClickListener { binding.soundSwitch.toggle() }
+        binding.spotifyRow.setOnClickListener {
+            SpotifySheet.show(requireActivity(), latestLevel)
+        }
         binding.graceRow.setOnClickListener { showGraceDialog() }
         binding.shareWeekRow.setOnClickListener { shareWeek() }
         binding.signOutRow.setOnClickListener { confirmSignOut() }
     }
 
     private fun render(state: ProfileUiState) {
+        latestLevel = state.level
+        updateSpotifyRow()
         binding.profileDisplayName.text =
             state.displayName ?: getString(R.string.profile_guest)
         binding.profileSignIn.isVisible = state.isGuest
@@ -231,6 +249,16 @@ class ProfileFragment : Fragment() {
             views.claim.isVisible = quest.claimable
             views.claimed.isVisible = quest.claimed
             views.claim.setOnClickListener { viewModel.claimQuest(quest.id) }
+        }
+    }
+
+    private fun updateSpotifyRow() {
+        if (_binding == null) return
+        val locked = latestLevel < SpotifyRepository.UNLOCK_LEVEL
+        binding.spotifyValue.text = when {
+            locked -> getString(R.string.spotify_value_locked, SpotifyRepository.UNLOCK_LEVEL)
+            spotifyState.connected -> getString(R.string.spotify_value_connected)
+            else -> getString(R.string.spotify_value_off)
         }
     }
 

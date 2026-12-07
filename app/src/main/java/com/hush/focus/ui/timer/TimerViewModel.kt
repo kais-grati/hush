@@ -8,6 +8,7 @@ import com.hush.focus.data.local.PlayerState
 import com.hush.focus.data.local.Preset
 import com.hush.focus.data.local.Sound
 import com.hush.focus.data.local.AppSettings
+import com.hush.focus.data.repo.SpotifyRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +27,12 @@ data class TimerUiState(
     val tokens: Int = 2,
     val strict: Boolean = false,
     val graceSec: Int = 10,
-    val haptics: Boolean = true
+    val haptics: Boolean = true,
+    val spotifyActive: Boolean = false,
+    val spotifyUnlocked: Boolean = false,
+    val spotifyConnected: Boolean = false,
+    val spotifyPlaylistName: String? = null,
+    val spotifyUri: String? = null
 )
 
 private data class TimerStats(
@@ -80,7 +86,7 @@ class TimerViewModel(application: Application) : AndroidViewModel(application) {
         val haptics: Boolean
     )
 
-    val state: StateFlow<TimerUiState> = combine(
+    private val baseState: StateFlow<TimerUiState> = combine(
         plannedSec,
         presets,
         strict,
@@ -107,6 +113,24 @@ class TimerViewModel(application: Application) : AndroidViewModel(application) {
         SharingStarted.WhileSubscribed(5_000),
         TimerUiState()
     )
+
+    val state: StateFlow<TimerUiState> = baseState
+        .combine(container.spotifyRepository.state) { ui, spotify ->
+            val unlocked = ui.level >= SpotifyRepository.UNLOCK_LEVEL
+            ui.copy(
+                spotifyUnlocked = unlocked,
+                spotifyConnected = spotify.connected,
+                spotifyPlaylistName = spotify.selectedName,
+                spotifyUri = spotify.selectedUri,
+                spotifyActive = unlocked && spotify.connected && spotify.enabled &&
+                    spotify.selectedUri != null
+            )
+        }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            TimerUiState()
+        )
 
     init {
         viewModelScope.launch {

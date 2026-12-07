@@ -696,6 +696,47 @@
                     android:background="@color/hairline" />
 
                 <LinearLayout
+                    android:id="@+id/spotify_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_row_press"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/space_16">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/profile_setting_spotify"
+                        android:textAppearance="@style/TextAppearance.Hush.Body" />
+
+                    <TextView
+                        android:id="@+id/spotify_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_8"
+                        android:textAppearance="@style/TextAppearance.Hush.Subhead"
+                        tools:text="Connected" />
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/textTertiary" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="@dimen/space_16"
+                    android:background="@color/hairline" />
+
+                <LinearLayout
                     android:id="@+id/grace_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

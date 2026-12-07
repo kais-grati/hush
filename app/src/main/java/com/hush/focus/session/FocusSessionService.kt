@@ -48,6 +48,8 @@ class FocusSessionService : Service() {
         const val EXTRA_SOUND_ID = "sound_id"
         const val EXTRA_STRICT = "strict"
         const val EXTRA_GRACE_SEC = "grace_sec"
+        const val EXTRA_SPOTIFY_URI = "spotify_uri"
+        const val EXTRA_SPOTIFY_NAME = "spotify_name"
 
         const val FOREGROUND_ID = HushNotifications.ID_ONGOING
     }
@@ -60,6 +62,9 @@ class FocusSessionService : Service() {
     private var engine: SessionEngine? = null
     private var config: SessionConfig? = null
     private var sound: Sound? = null
+    private var spotifyName: String? = null
+    private var spotifyPlayback: SpotifyPlayback? = null
+    private var spotifyPlaying = false
     private var startedAtEpoch: Long = 0L
 
     private var sensorManager: SensorManager? = null
@@ -78,6 +83,7 @@ class FocusSessionService : Service() {
     private var lastNotificationKey = ""
     private var everStartedAudio = false
     private var tokenRequestInFlight = false
+    private var spotifyErrorPosted = false
 
     private val accelerometerListener = object : SensorEventListener {
         override fun onSensorChanged(event: SensorEvent) {
@@ -125,7 +131,9 @@ class FocusSessionService : Service() {
                 plannedSec = intent.getIntExtra(EXTRA_PLANNED_SEC, 25 * 60),
                 soundId = intent.getLongExtra(EXTRA_SOUND_ID, -1L).takeIf { it > 0L },
                 strict = intent.getBooleanExtra(EXTRA_STRICT, false),
-                graceSec = intent.getIntExtra(EXTRA_GRACE_SEC, 10)
+                graceSec = intent.getIntExtra(EXTRA_GRACE_SEC, 10),
+                spotifyUri = intent.getStringExtra(EXTRA_SPOTIFY_URI),
+                spotifyName = intent.getStringExtra(EXTRA_SPOTIFY_NAME)
             )
             ACTION_TOKEN -> useToken()
             ACTION_PAUSE_TOGGLE -> togglePause()
@@ -135,7 +143,15 @@ class FocusSessionService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun arm(plannedSec: Int, soundId: Long?, strict: Boolean, graceSec: Int) {
+    private fun arm(
+        plannedSec: Int,
+        soundId: Long?,
+        strict: Boolean,
+        graceSec: Int,
+        spotifyUri: String?,
+        spotifyName: String?
+    ) {
+        val useSpotify = !spotifyUri.isNullOrBlank()
         val existing = engine
         if (existing != null && existing.state !in setOf(EngineState.Done, EngineState.Stop)) {
             return
@@ -143,10 +159,18 @@ class FocusSessionService : Service() {
         val safePlannedSec = plannedSec.coerceAtLeast(60)
         config = SessionConfig(
             plannedSec = safePlannedSec,
-            soundId = soundId,
+            soundId = soundId.takeUnless { useSpotify },
             strict = strict,
             graceSec = graceSec.coerceIn(5, 20)
         )
+        this.spotifyName = spotifyName
+        spotifyPlaying = false
+        spotifyErrorPosted = false
+        spotifyPlayback = if (useSpotify) {
+            SpotifyPlayback(container.spotifyRepository, spotifyUri!!)
+        } else {
+            null
+        }
         startedAtEpoch = System.currentTimeMillis()
         finishing = false
         manualPaused = false
@@ -183,15 +207,15 @@ class FocusSessionService : Service() {
         )
         engine = e
         e.start()
-        SessionStore.set(SessionState.Arming(soundId, safePlannedSec))
+        SessionStore.set(SessionState.Arming(soundId.takeUnless { useSpotify }, safePlannedSec))
 
         registerSensors()
         acquireWakeLock(safePlannedSec)
         persistSnapshot()
-        loadSound(soundId)
+        if (useSpotify) sound = null else loadSound(soundId)
         startTicker()
 
-        if (soundId != null) {
+        if (soundId != null && !useSpotify) {
             scope.launch { runCatching { container.soundRepository.incrementPlayCount(soundId) } }
         }
     }
@@ -274,6 +298,7 @@ class FocusSessionService : Service() {
                 }
                 val mapped = mapState(e)
                 SessionStore.set(mapped)
+                updateSpotify(e)
                 updateOngoingNotification()
                 delay(250)
             }
@@ -488,10 +513,37 @@ class FocusSessionService : Service() {
         }
     }
 
+    private fun updateSpotify(e: SessionEngine) {
+        val playback = spotifyPlayback ?: return
+        val shouldPlay = e.state == EngineState.Run && !manualPaused && !callActive
+        if (shouldPlay == spotifyPlaying) return
+        spotifyPlaying = shouldPlay
+        scope.launch {
+            try {
+                playback.setPlaying(shouldPlay)
+            } catch (cancel: kotlinx.coroutines.CancellationException) {
+                throw cancel
+            } catch (_: Exception) {
+                if (shouldPlay && !spotifyErrorPosted) {
+                    spotifyErrorPosted = true
+                    HushNotifications.postSpotifyProblem(this@FocusSessionService)
+                }
+            }
+        }
+    }
+
+    private fun stopSpotify() {
+        val playback = spotifyPlayback ?: return
+        spotifyPlayback = null
+        spotifyPlaying = false
+        container.appScope.launch { runCatching { playback.stop() } }
+    }
+
     private fun cleanup(stopEngine: Boolean) {
         ticker?.cancel()
         unregisterSensors()
         releaseWakeLock()
+        stopSpotify()
         audio.fadeOutAndRelease()
         if (startedForeground) {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -540,7 +592,7 @@ class FocusSessionService : Service() {
         if (!force && key == lastNotificationKey) return
         lastNotificationKey = key
 
-        val title = sound?.name ?: getString(R.string.app_name)
+        val title = spotifyName ?: sound?.name ?: getString(R.string.app_name)
         val strikesText = resources.getQuantityString(R.plurals.timer_strikes, e.strikes, e.strikes)
         val alert = state is SessionState.Grace || state is SessionState.WaitingFaceDown
         val status = when (state) {
@@ -590,6 +642,7 @@ class FocusSessionService : Service() {
         ticker?.cancel()
         unregisterSensors()
         releaseWakeLock()
+        stopSpotify()
         audio.release()
         scope.cancel()
         super.onDestroy()

@@ -41,6 +41,23 @@ FREESOUND_API_KEY=your_key_here
 
 The sync makes at most 12 search requests (one per category), requests only the fields it needs, and merges by sound id while preserving local favourites and play counts.
 
+### Spotify (level 12 unlock)
+
+At level 12, Profile unlocks **Spotify**: Hush can start one of your playlists when a session begins and pause it when the phone is lifted. Hush never streams Spotify audio; the Spotify app stays the player, and Hush sends play/pause commands through the Web API. A Spotify Premium account, the Spotify app and an internet connection are required.
+
+Setup:
+
+1. In the Spotify developer dashboard, add the redirect URI `http://127.0.0.1:17890/callback`. The native Android package/SHA-1 fields are only needed if you switch to Spotify's App Remote SDK; the Web API flow does not use them.
+2. Put the client ID in `local.properties` (never committed):
+
+```properties
+SPOTIFY_CLIENT_ID=your_client_id
+```
+
+3. Rebuild, open Profile → Spotify, connect in the browser, pick a playlist and turn on **Use Spotify in sessions**.
+
+Only the client ID is used. The app never stores a client secret; the authorization uses PKCE with a loopback callback. Spotify development-mode apps are limited to five users until Spotify grants extended access.
+
 ---
 
 ## Rubric mapping

@@ -42,6 +42,7 @@ import com.hush.focus.ui.design.Dimensions
 import com.hush.focus.ui.design.Formats
 import com.hush.focus.ui.design.Springs
 import com.hush.focus.ui.design.SquircleTextView
+import com.hush.focus.ui.design.SpotifySheet
 import com.hush.focus.ui.design.hide
 import com.hush.focus.ui.design.show
 import kotlinx.coroutines.flow.first
@@ -112,11 +113,15 @@ class TimerFragment : Fragment() {
         binding.actionButton.setOnClickListener { onStartTapped() }
         binding.soundButton.setOnClickListener {
             if (!currentSession.isSessionActive()) {
-                SoundPickerSheet.newInstance(
-                    latestUi.selectedSound?.id,
-                    latestUi.strict,
-                    latestUi.level
-                ).show(childFragmentManager, "sound_picker")
+                if (latestUi.spotifyActive) {
+                    SpotifySheet.show(requireActivity(), latestUi.level)
+                } else {
+                    SoundPickerSheet.newInstance(
+                        latestUi.selectedSound?.id,
+                        latestUi.strict,
+                        latestUi.level
+                    ).show(childFragmentManager, "sound_picker")
+                }
             }
         }
         binding.pauseButton.setOnClickListener {
@@ -155,14 +160,21 @@ class TimerFragment : Fragment() {
         }
         binding.topLevel.text = getString(R.string.timer_level_short, ui.level)
         binding.strictBadgeTop.isVisible = ui.strict
-        binding.soundName.text = ui.selectedSound?.name ?: getString(R.string.timer_sound_none)
-        binding.soundSub.text = ui.selectedSound?.let {
-            getString(
-                R.string.sounds_tag_separator,
-                it.category,
-                getString(R.string.sounds_minutes, (it.durationSec / 60).coerceAtLeast(1))
-            )
-        } ?: getString(R.string.timer_sound_none_sub)
+        if (ui.spotifyActive) {
+            binding.soundName.text = getString(R.string.spotify_label)
+            binding.soundSub.text =
+                ui.spotifyPlaylistName ?: getString(R.string.timer_spotify_sub)
+        } else {
+            binding.soundName.text =
+                ui.selectedSound?.name ?: getString(R.string.timer_sound_none)
+            binding.soundSub.text = ui.selectedSound?.let {
+                getString(
+                    R.string.sounds_tag_separator,
+                    it.category,
+                    getString(R.string.sounds_minutes, (it.durationSec / 60).coerceAtLeast(1))
+                )
+            } ?: getString(R.string.timer_sound_none_sub)
+        }
 
         when (val session = currentSession) {
             SessionState.Idle -> renderIdle(ui)
@@ -251,8 +263,17 @@ class TimerFragment : Fragment() {
         setDigits(Formats.clockMs(state.remainingMs))
         binding.timerCaption.text = getString(R.string.timer_left_caption)
         binding.stateLabel.text = getString(R.string.timer_running_title)
-        val soundName = ui.selectedSound?.name ?: getString(R.string.timer_sound_none)
-        binding.stateSub.text = getString(R.string.timer_running_sub, soundName)
+        binding.stateSub.text = if (ui.spotifyActive) {
+            getString(
+                R.string.timer_running_spotify,
+                ui.spotifyPlaylistName ?: getString(R.string.spotify_label)
+            )
+        } else {
+            getString(
+                R.string.timer_running_sub,
+                ui.selectedSound?.name ?: getString(R.string.timer_sound_none)
+            )
+        }
         hideIdleControls()
         binding.sessionActions.show()
         binding.pauseButton.show()
@@ -536,9 +557,18 @@ class TimerFragment : Fragment() {
         val intent = Intent(requireContext(), FocusSessionService::class.java).apply {
             action = FocusSessionService.ACTION_ARM
             putExtra(FocusSessionService.EXTRA_PLANNED_SEC, ui.plannedSec)
-            putExtra(FocusSessionService.EXTRA_SOUND_ID, ui.selectedSound?.id ?: -1L)
+            val spotifyUri = ui.spotifyUri
+            val useSpotify = ui.spotifyActive && spotifyUri != null
+            putExtra(
+                FocusSessionService.EXTRA_SOUND_ID,
+                if (useSpotify) -1L else ui.selectedSound?.id ?: -1L
+            )
             putExtra(FocusSessionService.EXTRA_STRICT, ui.strict)
             putExtra(FocusSessionService.EXTRA_GRACE_SEC, ui.graceSec)
+            if (useSpotify) {
+                putExtra(FocusSessionService.EXTRA_SPOTIFY_URI, spotifyUri)
+                putExtra(FocusSessionService.EXTRA_SPOTIFY_NAME, ui.spotifyPlaylistName)
+            }
         }
         ContextCompat.startForegroundService(requireContext(), intent)
     }

@@ -14,6 +14,9 @@ val localProperties = Properties().apply {
 val freesoundKey = (localProperties.getProperty("FREESOUND_API_KEY") ?: "")
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")
+val spotifyClientId = (localProperties.getProperty("SPOTIFY_CLIENT_ID") ?: "")
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
 
 android {
     namespace = "com.hush.focus"
@@ -28,6 +31,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "FREESOUND_API_KEY", "\"$freesoundKey\"")
+        buildConfigField("String", "SPOTIFY_CLIENT_ID", "\"$spotifyClientId\"")
     }
 
     buildTypes {

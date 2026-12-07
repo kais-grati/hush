@@ -14,6 +14,7 @@ import coil.memory.MemoryCache
 import com.hush.focus.BuildConfig
 import com.hush.focus.data.local.HushDatabase
 import com.hush.focus.data.local.SettingsStore
+import com.hush.focus.data.local.SpotifyStore
 import com.hush.focus.data.remote.FreesoundService
 import com.hush.focus.data.repo.AuthRepository
 import com.hush.focus.data.repo.DefaultSoundRepository
@@ -22,6 +23,7 @@ import com.hush.focus.data.repo.PlayerRepository
 import com.hush.focus.data.repo.PresetRepository
 import com.hush.focus.data.repo.SessionDraft
 import com.hush.focus.data.repo.SessionRepository
+import com.hush.focus.data.repo.SpotifyRepository
 import com.hush.focus.data.repo.SoundRepository
 import com.hush.focus.data.sync.JobScheduling
 import com.hush.focus.session.SessionSnapshotCodec
@@ -82,6 +84,8 @@ class AppContainer(context: Context) {
     val playerRepository = PlayerRepository(database)
     val presetRepository = PresetRepository(database.presetDao())
     val authRepository = AuthRepository(database.userDao(), settingsStore, appScope)
+    val spotifyStore = SpotifyStore(appContext)
+    val spotifyRepository = SpotifyRepository(spotifyStore, appScope)
 
     val imageLoader: ImageLoader = ImageLoader.Builder(appContext)
         .memoryCache {

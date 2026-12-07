@@ -356,4 +356,38 @@
     <string name="a11y_offline">You are offline. Showing saved soundscapes.</string>
     <string name="a11y_token">Emergency token, %1$d remaining</string>
     <string name="a11y_ring_label">Focus timer</string>
+
+    <string name="notif_spotify_title">Spotify did not start</string>
+    <string name="notif_spotify_text">Open the Spotify app once, then start the session again.</string>
+
+    <!-- Spotify -->
+    <string name="profile_setting_spotify">Spotify</string>
+    <string name="spotify_value_locked">Level %1$d</string>
+    <string name="spotify_value_connected">Connected</string>
+    <string name="spotify_value_off">Not connected</string>
+    <string name="spotify_label">Spotify</string>
+    <string name="spotify_tagline">Your playlists, during focus.</string>
+    <string name="spotify_not_configured">Spotify is not configured in this build.</string>
+    <string name="spotify_locked_banner">Unlocks at level %1$d. %2$d levels to go.</string>
+    <string name="spotify_connect_hint">Hush controls the Spotify app. You need Spotify Premium and the Spotify app installed.</string>
+    <string name="spotify_connecting">Waiting for Spotify…</string>
+    <string name="spotify_connect">Connect Spotify</string>
+    <string name="spotify_connected_as">Connected as %1$s</string>
+    <string name="spotify_free_warning">This account can browse playlists, but Hush cannot control Spotify Free.</string>
+    <string name="spotify_use_in_sessions">Use Spotify in sessions</string>
+    <string name="spotify_playlists">Your playlists</string>
+    <string name="spotify_refresh">Refresh</string>
+    <string name="spotify_no_playlists">No playlists found.</string>
+    <string name="spotify_open_app">Open Spotify</string>
+    <string name="spotify_disconnect">Disconnect</string>
+    <string name="spotify_disconnect_title">Disconnect Spotify?</string>
+    <string name="spotify_disconnect_message">Hush will stop controlling your playback. Your playlists are not changed.</string>
+    <string name="spotify_done">Done</string>
+    <string name="spotify_app_missing">Spotify is not installed.</string>
+    <string name="timer_spotify_sub">Your playlist · Spotify</string>
+    <string name="timer_running_spotify">%1$s, playing in Spotify</string>
+    <plurals name="spotify_track_count">
+        <item quantity="one">%d track</item>
+        <item quantity="other">%d tracks</item>
+    </plurals>
 </resources>

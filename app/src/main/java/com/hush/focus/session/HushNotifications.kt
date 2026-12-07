@@ -171,6 +171,19 @@ object HushNotifications {
         notify(context, 11, builder.build())
     }
 
+    fun postSpotifyProblem(context: Context) {
+        val builder = NotificationCompat.Builder(context, CHANNEL_ALERTS)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setColor(ContextCompat.getColor(context, R.color.alert))
+            .setContentTitle(context.getString(R.string.notif_spotify_title))
+            .setContentText(context.getString(R.string.notif_spotify_text))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_ERROR)
+            .setAutoCancel(true)
+            .setContentIntent(openApp(context, 0))
+        notify(context, 12, builder.build())
+    }
+
     fun postResume(context: Context) {
         val builder = NotificationCompat.Builder(context, CHANNEL_ALERTS)
             .setSmallIcon(R.drawable.ic_notification)
