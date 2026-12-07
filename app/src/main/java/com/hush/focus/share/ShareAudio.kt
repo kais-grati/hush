@@ -26,8 +26,9 @@ object ShareAudio {
 
     private fun cachePreview(context: Context, sound: Sound): File {
         val directory = File(context.cacheDir, "audio").apply { mkdirs() }
-        val isWav = sound.previewUrl.contains("/raw/") || sound.previewUrl.endsWith(".wav", true)
-        val isOgg = sound.previewUrl.endsWith(".ogg", true)
+        val isBundled = sound.previewUrl.startsWith("android.resource://")
+        val isOgg = isBundled || sound.previewUrl.endsWith(".ogg", true)
+        val isWav = sound.previewUrl.endsWith(".wav", true)
         val extension = when {
             isWav -> "wav"
             isOgg -> "ogg"

@@ -28,7 +28,7 @@ adb exec-out screencap -p > /tmp/hush.png
 
 ### Freesound key (optional)
 
-The app is fully usable without a key: it ships 24 curated, offline soundscapes in `assets/seed_sounds.json` with local waveforms and audio. To sync the live library:
+The app is fully usable without a key: it ships 24 curated, offline soundscapes in `assets/seed_sounds.json` with local waveforms and audio. The bundled previews are 90-second seamless loops, so a long session never has an audible restart. To sync the live library:
 
 1. Create a Freesound account and an API key at <https://freesound.org/apiv2/apply/>.
 2. Put it in `local.properties` (never committed):
