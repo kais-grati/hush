@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hush.focus.domain.QuestGeneratorTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-07T13:43:06" hostname="Thinkpad" time="0.0">
+  <properties/>
+  <testcase name="returnsThreeQuestsInOrder" classname="com.hush.focus.domain.QuestGeneratorTest" time="0.0"/>
+  <testcase name="questsAreStableForAnyDateKey" classname="com.hush.focus.domain.QuestGeneratorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

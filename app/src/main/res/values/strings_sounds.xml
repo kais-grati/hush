@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sounds_detail_link_freesound">Freesound</string>
+    <string name="sounds_detail_score_content">Score %1$d</string>
+    <string name="sounds_detail_preview_time">%1$s / %2$s</string>
+</resources>

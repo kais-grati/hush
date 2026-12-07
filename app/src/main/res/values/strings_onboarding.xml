@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Wordmark, shared by onboarding-adjacent screens. -->
+    <string name="onb_wordmark">HUSH</string>
+
+    <!-- Share cards. Kept deliberately quiet and unlocalised for this pass. -->
+    <string name="onb_share_this_week">THIS WEEK</string>
+    <string name="onb_share_focus_block">FOCUS BLOCK</string>
+    <string name="onb_share_avg_score">AVG SCORE</string>
+    <string name="onb_share_score">SCORE</string>
+    <string name="onb_share_focused_week">FOCUSED THIS WEEK</string>
+    <string name="onb_share_focused">FOCUSED</string>
+    <string name="onb_share_level_xp">LEVEL %1$d · %2$s XP</string>
+    <string name="onb_share_level_streak">LEVEL %1$d · %2$d DAY STREAK</string>
+    <string name="onb_share_sessions_streak">%1$d sessions · best streak %2$d days</string>
+    <string name="onb_share_planned">%1$d MIN PLANNED</string>
+    <string name="onb_share_footer">A quieter place to focus.</string>
+
+</resources>

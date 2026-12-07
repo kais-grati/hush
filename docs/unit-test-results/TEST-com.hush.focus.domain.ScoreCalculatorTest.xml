@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hush.focus.domain.ScoreCalculatorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-07T13:43:06" hostname="Thinkpad" time="0.002">
+  <properties/>
+  <testcase name="zeroTrackedTimeScoresZero" classname="com.hush.focus.domain.ScoreCalculatorTest" time="0.001"/>
+  <testcase name="ratioAndRounding" classname="com.hush.focus.domain.ScoreCalculatorTest" time="0.0"/>
+  <testcase name="allAwayScoresZero" classname="com.hush.focus.domain.ScoreCalculatorTest" time="0.001"/>
+  <testcase name="clampsToValidRange" classname="com.hush.focus.domain.ScoreCalculatorTest" time="0.0"/>
+  <testcase name="perfectSession" classname="com.hush.focus.domain.ScoreCalculatorTest" time="0.0"/>
+  <testcase name="strikesSubtractTenEach" classname="com.hush.focus.domain.ScoreCalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

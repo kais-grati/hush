@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.hush.focus.data.HushDaoTest" tests="4" failures="0" errors="0" skipped="0" time="0.404" timestamp="2026-12-07T13:28:22" hostname="localhost">
+  <properties>
+    <property name="device" value="Hush_API_36(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="soundFlowAndFavouriteUpdate" classname="com.hush.focus.data.HushDaoTest" time="0.007" />
+  <testcase name="sessionInsertIsObservableAndDeletable" classname="com.hush.focus.data.HushDaoTest" time="0.0" />
+  <testcase name="playerAndQuestsPersist" classname="com.hush.focus.data.HushDaoTest" time="0.0" />
+  <testcase name="presetCrud" classname="com.hush.focus.data.HushDaoTest" time="0.0" />
+</testsuite>

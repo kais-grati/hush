@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#08080A</color>
+    <color name="surface1">#121214</color>
+    <color name="surface2">#1B1B1E</color>
+    <color name="surface3">#26262A</color>
+    <color name="hairline">#1FFFFFFF</color>
+    <color name="hairlineStrong">#2EFFFFFF</color>
+    <color name="rowPress">#0DFFFFFF</color>
+    <color name="rowPressFocused">#08FFFFFF</color>
+    <color name="textPrimary">#F5F5F7</color>
+    <color name="textSecondary">#A1A1A6</color>
+    <color name="textTertiary">#6E6E73</color>
+    <color name="accent">#E7C7A1</color>
+    <color name="accentBright">#F7E8D6</color>
+    <color name="accentDim">#26E7C7A1</color>
+    <color name="alert">#E57A68</color>
+    <color name="alertDim">#26E57A68</color>
+    <color name="onAccent">#15100A</color>
+    <color name="scrim">#B3000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="bottomBar">#F2141416</color>
+    <color name="tabBar">#F2141416</color>
+    <color name="switchTrackOff">#3A3A3C</color>
+    <color name="ringTrack">#14FFFFFF</color>
+    <color name="iconBg">#08080A</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

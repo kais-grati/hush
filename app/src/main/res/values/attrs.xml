@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="SquircleView">
+        <attr name="squircleFillColor" format="color" />
+        <attr name="squircleStrokeColor" format="color" />
+        <attr name="squircleStrokeWidth" format="dimension" />
+        <attr name="squircleRadius" format="dimension" />
+        <attr name="squircleClip" format="boolean" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hush.focus.domain.AchievementEvaluatorTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-07T13:43:06" hostname="Thinkpad" time="0.027">
+  <properties/>
+  <testcase name="completedSessionAlwaysUnlocksFirstFlip" classname="com.hush.focus.domain.AchievementEvaluatorTest" time="0.017"/>
+  <testcase name="allAchievementsAreReturnedInStableOrder" classname="com.hush.focus.domain.AchievementEvaluatorTest" time="0.009"/>
+  <testcase name="nightOwlAndEarlyBirdBoundaries" classname="com.hush.focus.domain.AchievementEvaluatorTest" time="0.001"/>
+  <testcase name="levelAchievements" classname="com.hush.focus.domain.AchievementEvaluatorTest" time="0.0"/>
+  <testcase name="alreadyUnlockedAchievementsAreFiltered" classname="com.hush.focus.domain.AchievementEvaluatorTest" time="0.0"/>
+  <testcase name="cleanStreakAndPhoenixThresholds" classname="com.hush.focus.domain.AchievementEvaluatorTest" time="0.0"/>
+  <testcase name="comebackRequiresAWeek" classname="com.hush.focus.domain.AchievementEvaluatorTest" time="0.0"/>
+  <testcase name="monkModeRequiresAnHourWithoutStrikes" classname="com.hush.focus.domain.AchievementEvaluatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hush</string>
+
+    <!-- Navegación -->
+    <string name="nav_timer">Temporizador</string>
+    <string name="nav_sounds">Sonidos</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_profile">Perfil</string>
+
+    <!-- Acciones comunes -->
+    <string name="action_start">Empezar</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_done">Listo</string>
+    <string name="action_add">Añadir</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_resume">Reanudar</string>
+    <string name="action_end_session">Terminar sesión</string>
+    <string name="action_use_token">Usar un token</string>
+    <string name="action_share_week">Compartir mi semana</string>
+    <string name="action_sign_out">Cerrar sesión</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_not_now">Ahora no</string>
+    <string name="action_ok">Vale</string>
+
+    <!-- Temporizador -->
+    <string name="timer_focus_label">Concentración</string>
+    <string name="timer_duration_caption">minutos</string>
+    <string name="timer_start">Empezar enfoque</string>
+    <string name="timer_arming_title">Pon el móvil boca abajo.</string>
+    <string name="timer_arming_sub">El temporizador empieza con la pantalla hacia abajo.</string>
+    <string name="timer_running_title">Sigue así.</string>
+    <string name="timer_running_sub">%1$s, sonando suave</string>
+    <string name="timer_grace_title">Déjalo otra vez para no perder el ritmo</string>
+    <string name="timer_grace_sub">Un strike en %1$d s</string>
+    <string name="timer_waiting_title">Strike %1$d. +%2$d s.</string>
+    <string name="timer_waiting_sub">Déjalo boca abajo para seguir.</string>
+    <string name="timer_token_title">En pausa con un token</string>
+    <string name="timer_token_sub">Dale la vuelta cuando quieras.</string>
+    <string name="timer_paused_title">En pausa</string>
+    <string name="timer_paused_sub">Tu temporizador está detenido.</string>
+    <string name="timer_remaining">Quedan %1$s</string>
+    <string name="timer_planned">%1$d min</string>
+    <string name="timer_strikes_none">Sin strikes</string>
+    <plurals name="timer_strikes">
+        <item quantity="one">%d strike</item>
+        <item quantity="other">%d strikes</item>
+    </plurals>
+    <string name="timer_sound_pick">Paisaje sonoro</string>
+    <string name="timer_presets">Duración</string>
+    <string name="timer_custom">Personalizado</string>
+    <string name="timer_strict_badge">Estricto</string>
+    <string name="timer_end_title">¿Terminar este bloque?</string>
+    <string name="timer_end_message">Esta sesión no contará y no ganarás XP.</string>
+    <string name="timer_end_confirm">Terminar</string>
+    <string name="timer_waiting_dark">Esperando que lo gires</string>
+    <string name="timer_grace_action">Usar un token</string>
+    <string name="timer_notifications_title">No te pierdas nada</string>
+    <string name="timer_notifications_message">Hush necesita notificaciones para avisarte durante una sesión. Puedes saltarte esto y seguir concentrándote.</string>
+    <string name="timer_notifications_allow">Permitir</string>
+    <string name="timer_session_started">Bloque de concentración en marcha</string>
+    <string name="timer_session_ended">Sesión terminada</string>
+    <string name="timer_end_early">Terminar antes</string>
+    <string name="timer_no_sound">Sin sonido</string>
+    <string name="timer_strict_on">Estricto</string>
+
+    <!-- Sonidos -->
+    <string name="sounds_title">Sonidos</string>
+    <string name="sounds_subtitle">Pensados para concentrarte a fondo</string>
+    <string name="sounds_filter_all">Todos</string>
+    <string name="sounds_filter_nature">Naturaleza</string>
+    <string name="sounds_filter_urban">Ciudad</string>
+    <string name="sounds_filter_noise">Ruido</string>
+    <string name="sounds_filter_favorites">Favoritos</string>
+    <string name="sounds_last_updated">Última actualización: %1$s</string>
+    <string name="sounds_offline">Sin conexión</string>
+    <string name="sounds_syncing">Actualizando paisajes sonoros…</string>
+    <string name="sounds_sync_failed">No se pudo actualizar. Esto es lo que tienes.</string>
+    <string name="sounds_locked">Llega al nivel %1$d</string>
+    <string name="sounds_locked_message">Este paisaje sonoro se desbloquea en el nivel %1$d. Puedes escucharlo ahora.</string>
+    <string name="sounds_empty_title">Aún no hay paisajes sonoros.</string>
+    <string name="sounds_empty_body">Desliza hacia abajo para reintentar.</string>
+    <string name="sounds_favorites_empty_title">Aún no tienes favoritos.</string>
+    <string name="sounds_favorites_empty_body">Toca el corazón de un paisaje sonoro que te guste.</string>
+    <string name="sounds_duration">%1$d:%2$02d</string>
+    <string name="sounds_play_preview">Reproducir vista previa</string>
+    <string name="sounds_pause_preview">Pausar vista previa</string>
+    <string name="sounds_tag_separator">%1$s · %2$s</string>
+    <string name="sounds_minutes">%d min</string>
+
+    <!-- Detalle del sonido -->
+    <string name="detail_by">de %1$s</string>
+    <string name="detail_license">Licencia: %1$s</string>
+    <string name="detail_description">Sobre este sonido</string>
+    <string name="detail_sessions">Tus sesiones con este sonido</string>
+    <string name="detail_no_sessions">Aún no hay sesiones con este sonido.</string>
+    <string name="detail_start">Empezar una sesión</string>
+    <string name="detail_share">Compartir</string>
+    <string name="detail_favorite">Favorito</string>
+    <string name="detail_unfavorite">Quitar de favoritos</string>
+    <string name="detail_open_license">Abrir licencia</string>
+    <string name="detail_open_freesound">Abrir en Freesound</string>
+    <string name="detail_seek">Posición de la vista previa</string>
+    <string name="detail_preview">Vista previa</string>
+    <string name="detail_preview_failed">No se pudo reproducir la vista previa.</string>
+    <string name="detail_score_badge">%d</string>
+    <string name="detail_minutes_short">%d min</string>
+
+    <!-- Resumen -->
+    <string name="summary_title">Bloque de concentración</string>
+    <string name="summary_held">Has mantenido la concentración durante %1$s.</string>
+    <string name="summary_score">Puntuación</string>
+    <string name="summary_xp_gain">+%1$d XP</string>
+    <string name="summary_level_up">Nivel %1$d. Un poco más de espacio.</string>
+    <string name="summary_timeline">Cronología de strikes</string>
+    <string name="summary_clean">Un bloque limpio. Nada que deshacer.</string>
+    <string name="summary_note_hint">Una línea para recordarlo.</string>
+    <string name="summary_save_note">Guardar nota</string>
+    <string name="summary_share_card">Compartir tarjeta</string>
+    <string name="summary_done">Listo</string>
+    <string name="summary_focused_minutes">%d min concentrado</string>
+    <string name="summary_note_saved">Nota guardada</string>
+    <string name="summary_share_ready">Tarjeta lista para compartir</string>
+    <string name="summary_share_failed">No se pudo crear la tarjeta ahora mismo.</string>
+    <string name="summary_strikes_label">%d strikes</string>
+    <string name="summary_perfect">Un bloque perfecto.</string>
+
+    <!-- Historial -->
+    <string name="history_title">Historial</string>
+    <string name="history_week">Esta semana</string>
+    <string name="history_week_minutes">%1$d min</string>
+    <string name="history_week_caption">%1$d sesiones · %2$s concentrado</string>
+    <string name="history_heatmap">Cuándo coges el móvil</string>
+    <string name="history_heatmap_sub">Cogidas por hora del día</string>
+    <string name="history_records">Récords personales</string>
+    <string name="history_record_longest">Sesión más larga</string>
+    <string name="history_record_streak">Mejor racha</string>
+    <string name="history_record_score">Mejor puntuación</string>
+    <string name="history_sessions">Sesiones</string>
+    <string name="history_empty_title">Aún no hay sesiones.</string>
+    <string name="history_empty_body">La primera empieza con un giro.</string>
+    <string name="history_session">Sesión</string>
+    <string name="history_session_note">Nota</string>
+    <string name="history_session_note_hint">Añadir una nota</string>
+    <string name="history_session_delete">Eliminar sesión</string>
+    <string name="history_session_deleted">Sesión eliminada</string>
+    <string name="history_session_saved">Nota guardada</string>
+    <string name="history_no_pickups">Ninguna cogida. Qué maravilla.</string>
+    <string name="history_pickup">Cogido a las %1$s</string>
+    <string name="history_avg_score">Puntuación media</string>
+    <string name="history_min_short">%d min</string>
+    <string name="history_days_short">%d días</string>
+    <string name="history_score">%d</string>
+
+    <!-- Perfil -->
+    <string name="profile_title">Perfil</string>
+    <string name="profile_level">Nivel %1$d</string>
+    <string name="profile_xp_progress">%1$d / %2$d XP</string>
+    <string name="profile_xp_to_next">%1$d XP para el nivel %2$d</string>
+    <string name="profile_stats_streak">Racha</string>
+    <string name="profile_stats_freezes">Congelaciones</string>
+    <string name="profile_stats_tokens">Tokens</string>
+    <string name="profile_stats_sessions">Sesiones</string>
+    <string name="profile_achievements">Logros</string>
+    <string name="profile_achievements_count">%1$d de %2$d</string>
+    <string name="profile_quests">Hoy</string>
+    <string name="profile_quests_claim">Reclamar</string>
+    <string name="profile_quests_claimed">Reclamado</string>
+    <string name="profile_quest_progress">%1$d / %2$d</string>
+    <string name="profile_presets">Mis preajustes</string>
+    <string name="profile_presets_add">Nuevo preajuste</string>
+    <string name="profile_settings">Ajustes</string>
+    <string name="profile_setting_strict">Modo estricto por defecto</string>
+    <string name="profile_setting_grace">Periodo de gracia</string>
+    <string name="profile_setting_grace_value">%d segundos</string>
+    <string name="profile_setting_haptics">Vibración</string>
+    <string name="profile_setting_sound">Sonido al empezar</string>
+    <string name="profile_share_week">Compartir mi semana</string>
+    <string name="profile_guest">Invitado</string>
+    <string name="profile_sign_out_title">¿Cerrar sesión?</string>
+    <string name="profile_sign_out_message">Tu perfil local se queda en este móvil. Puedes volver a entrar cuando quieras.</string>
+    <string name="profile_sign_out_confirm">Cerrar sesión</string>
+    <string name="profile_preset_name">Nombre</string>
+    <string name="profile_preset_minutes">Minutos</string>
+    <string name="profile_preset_strict">Modo estricto</string>
+    <string name="profile_preset_new">Nuevo preajuste</string>
+    <string name="profile_preset_edit">Editar preajuste</string>
+    <string name="profile_preset_delete_title">¿Eliminar preajuste?</string>
+    <string name="profile_preset_delete_message">Solo se elimina el preajuste.</string>
+    <string name="profile_preset_invalid">Ponle un nombre y entre 1 y 180 minutos.</string>
+    <string name="profile_presets_empty">Sin preajustes. Crea uno para tu bloque de siempre.</string>
+    <string name="profile_no_quests">Las misiones de hoy están en camino.</string>
+    <string name="profile_streak_days">%1$d</string>
+    <string name="profile_freezes_value">%1$d de 2</string>
+    <string name="profile_tokens_value">%1$d</string>
+
+    <!-- Logros -->
+    <string name="achievement_first_flip">Primer giro</string>
+    <string name="achievement_first_flip_desc">Termina tu primer bloque de concentración.</string>
+    <string name="achievement_monk_mode">Modo monje</string>
+    <string name="achievement_monk_mode_desc">60 minutos. Cero strikes.</string>
+    <string name="achievement_night_owl">Ave nocturna</string>
+    <string name="achievement_night_owl_desc">Empieza después de las 23:00 y termina.</string>
+    <string name="achievement_early_bird">Madrugador</string>
+    <string name="achievement_early_bird_desc">Empieza antes de las 06:00.</string>
+    <string name="achievement_iron_phone">Móvil de hierro</string>
+    <string name="achievement_iron_phone_desc">Diez sesiones limpias seguidas.</string>
+    <string name="achievement_phoenix">Fénix</string>
+    <string name="achievement_phoenix_desc">Vuelve desde el periodo de gracia cinco veces.</string>
+    <string name="achievement_comeback">Regreso</string>
+    <string name="achievement_comeback_desc">Vuelve después de una semana fuera.</string>
+    <string name="achievement_level_5">Nivel 5</string>
+    <string name="achievement_level_5_desc">Llega al nivel 5.</string>
+    <string name="achievement_level_10">Nivel 10</string>
+    <string name="achievement_level_10_desc">Llega al nivel 10.</string>
+
+    <!-- Misiones -->
+    <string name="quest_complete_sessions_title">Completa 3 bloques de concentración</string>
+    <string name="quest_complete_sessions_desc">Tres pequeñas promesas para ti.</string>
+    <string name="quest_try_new_sound_title">Prueba un paisaje sonoro nuevo</string>
+    <string name="quest_try_new_sound_desc">Encuentra un sonido con el que aún no hayas estado.</string>
+    <string name="quest_low_strikes_title">Termina con 1 strike como máximo</string>
+    <string name="quest_low_strikes_desc">Mantén un bloque casi limpio.</string>
+    <string name="quest_reward">+%d XP</string>
+
+    <!-- Introducción -->
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_start">Empezar a concentrarme</string>
+    <string name="onboarding_1_eyebrow">UNO</string>
+    <string name="onboarding_1_title">Dale la vuelta.</string>
+    <string name="onboarding_1_body">Pon el móvil boca abajo y Hush empieza. Si no lo ves, no piensas en él.</string>
+    <string name="onboarding_2_eyebrow">DOS</string>
+    <string name="onboarding_2_title">Sigue así.</string>
+    <string name="onboarding_2_body">Coge el móvil y empieza un periodo de gracia. Si lo dejas otra vez, no pasa nada.</string>
+    <string name="onboarding_3_eyebrow">TRES</string>
+    <string name="onboarding_3_title">Hazlo un hábito.</string>
+    <string name="onboarding_3_body">Gana XP, mantén la racha y desbloquea paisajes sonoros nuevos.</string>
+    <string name="onboarding_demo_waiting">Pon el móvil boca abajo.</string>
+    <string name="onboarding_demo_done">Eso es. Te está escuchando.</string>
+    <string name="onboarding_demo_hint">Una pequeña demo en vivo, sin compromiso.</string>
+
+    <!-- Inicio de sesión -->
+    <string name="login_title">Un lugar más tranquilo para concentrarte.</string>
+    <string name="login_subtitle">Tu perfil se queda en este móvil.</string>
+    <string name="login_name">Nombre</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_keep_signed_in">Mantener la sesión iniciada</string>
+    <string name="login_sign_in">Entrar</string>
+    <string name="login_register">Crear perfil</string>
+    <string name="login_switch_to_register">¿Primera vez? Crea un perfil</string>
+    <string name="login_switch_to_sign_in">¿Ya tienes perfil? Entra</string>
+    <string name="login_error_empty">Rellena los dos campos.</string>
+    <string name="login_error_exists">Ese nombre ya está ocupado.</string>
+    <string name="login_error_wrong">El nombre y la contraseña no coinciden.</string>
+    <string name="login_error_short_password">Usa al menos 4 caracteres para la contraseña.</string>
+    <string name="login_local_note">Perfil local. Nada sale de tu móvil.</string>
+    <string name="login_skip">Continuar sin perfil</string>
+    <string name="login_welcome">Hola, %1$s</string>
+    <string name="login_back">Volver a Hush</string>
+
+    <!-- Notificaciones -->
+    <string name="channel_session_ongoing_name">Concentración en curso</string>
+    <string name="channel_session_ongoing_desc">Controles discretos mientras corre un bloque.</string>
+    <string name="channel_session_alerts_name">Avisos al coger el móvil</string>
+    <string name="channel_session_alerts_desc">Un toque de atención cuando levantas el móvil.</string>
+    <string name="channel_session_done_name">Bloques terminados</string>
+    <string name="channel_session_done_desc">Una nota discreta cuando acaba un bloque.</string>
+    <string name="channel_progress_name">Progreso</string>
+    <string name="channel_progress_desc">Logros, niveles y recordatorios de la tarde.</string>
+    <string name="channel_sync_name">Novedades de la biblioteca</string>
+    <string name="channel_sync_desc">Paisajes sonoros nuevos, de vez en cuando.</string>
+    <string name="notif_foreground_title">%1$s</string>
+    <string name="notif_foreground_text">Quedan %1$s · %2$s</string>
+    <string name="notif_foreground_arming">Esperando que lo gires</string>
+    <string name="notif_foreground_paused">En pausa</string>
+    <string name="notif_foreground_grace">Déjalo otra vez · %1$d s</string>
+    <string name="notif_foreground_waiting">Strike %1$d · déjalo boca abajo</string>
+    <string name="notif_action_token">Usar token</string>
+    <string name="notif_lift_title">Móvil cogido</string>
+    <string name="notif_lift_text">Déjalo otra vez en %1$d segundos.</string>
+    <string name="notif_strike_title">Strike %1$d</string>
+    <string name="notif_strike_text">+%1$d s añadidos. Déjalo boca abajo para seguir.</string>
+    <string name="notif_done_title">Bloque de concentración terminado</string>
+    <string name="notif_done_text">Puntuación %1$d. Tómate 5 minutos.</string>
+    <string name="notif_achievement_title">Logro desbloqueado</string>
+    <string name="notif_achievement_text">%1$s. Pequeños pasos que suman.</string>
+    <string name="notif_level_title">Nivel %1$d</string>
+    <string name="notif_level_text">Un poco más de espacio para concentrarte.</string>
+    <string name="notif_quest_title">Tu día sigue abierto</string>
+    <string name="notif_quest_text">Un bloque de concentración mantiene viva la racha.</string>
+    <string name="notif_sync_title">Paisajes sonoros nuevos</string>
+    <string name="notif_sync_text">Han llegado sonidos nuevos para tu próximo bloque.</string>
+    <string name="notif_token_used_title">Token usado</string>
+    <string name="notif_token_used_text">Sin strike. Dale la vuelta cuando quieras.</string>
+    <string name="notif_resume_title">Cuando tú quieras</string>
+    <string name="notif_resume_text">Pon el móvil boca abajo para retomar el bloque.</string>
+    <string name="notif_empty">Hush</string>
+
+    <!-- Compartir -->
+    <string name="share_chooser_title">Compartir</string>
+    <string name="share_text_week">Esta semana en Hush: %1$s · %2$s concentrado · puntuación media %3$d · %4$s</string>
+    <string name="share_text_sound">%1$s de %2$s · https://freesound.org/s/%3$d/</string>
+    <string name="share_text_sound_seed">%1$s de %2$s · un paisaje sonoro de Hush</string>
+    <string name="share_text_score">Me concentré durante %1$s con Hush. Puntuación %2$d.</string>
+    <string name="share_card_title">Hush</string>
+    <string name="share_card_week">Esta semana</string>
+    <string name="share_card_focused">concentrado</string>
+    <string name="share_card_streak">días de racha</string>
+    <string name="share_card_nothing">Aún no hay sesiones que compartir.</string>
+    <string name="share_no_app">Ahora mismo no hay ninguna app para compartir esto.</string>
+
+    <!-- Sin conexión y sincronización -->
+    <string name="offline_now">Ahora mismo</string>
+    <string name="offline_minutes_ago">hace %d min</string>
+    <string name="offline_hours_ago">hace %d h</string>
+    <string name="offline_days_ago">hace %d d</string>
+    <string name="offline_last_updated">Actualizado %1$s</string>
+    <string name="offline_pill">Sin conexión</string>
+    <string name="sync_error">No se pudo conectar con la biblioteca de sonidos.</string>
+    <string name="sync_done">Paisajes sonoros actualizados.</string>
+    <string name="error_generic">Algo ha ido mal. Inténtalo otra vez.</string>
+    <string name="error_no_network">Estás sin conexión. El contenido guardado sigue aquí.</string>
+    <string name="loading">Cargando…</string>
+
+    <!-- Accesibilidad -->
+    <string name="a11y_timer_ring">Quedan %1$d minutos, %2$d strikes</string>
+    <string name="a11y_timer_ring_clean">Quedan %1$d minutos, sin strikes</string>
+    <string name="a11y_grace">Móvil cogido. Quedan %1$d segundos.</string>
+    <string name="a11y_sound_art">Forma de onda de %1$s</string>
+    <string name="a11y_play_preview">Reproducir vista previa de %1$s</string>
+    <string name="a11y_pause_preview">Pausar vista previa de %1$s</string>
+    <string name="a11y_locked">Bloqueado hasta el nivel %1$d</string>
+    <string name="a11y_favourite">Favorito</string>
+    <string name="a11y_share">Compartir</string>
+    <string name="a11y_back">Atrás</string>
+    <string name="a11y_achievement_unlocked">Logro desbloqueado: %1$s</string>
+    <string name="a11y_offline">Estás sin conexión. Mostrando paisajes sonoros guardados.</string>
+    <string name="a11y_token">Token de emergencia, quedan %1$d</string>
+    <string name="a11y_ring_label">Temporizador de concentración</string>
+
+    <!-- Temporizador: pantalla de espera -->
+    <string name="timer_idle_title">Un pequeño bloque de calma.</string>
+    <string name="timer_idle_sub">Elige un sonido y pon el móvil boca abajo.</string>
+    <string name="timer_minutes_caption">minutos</string>
+    <string name="timer_seconds_caption">segundos</string>
+    <string name="timer_left_caption">restantes</string>
+    <string name="timer_no_streak">Aún sin racha</string>
+    <string name="timer_level_short">Nv %1$d</string>
+    <string name="timer_top_separator">·</string>
+    <plurals name="timer_streak_days">
+        <item quantity="one">%d día de racha</item>
+        <item quantity="other">%d días de racha</item>
+    </plurals>
+    <string name="timer_choose_sound">Elige un paisaje sonoro</string>
+    <string name="timer_custom_title">Duración personalizada</string>
+    <string name="timer_custom_hint">Minutos (1–180)</string>
+    <string name="timer_custom_invalid">Usa un número entre 1 y 180.</string>
+    <string name="timer_custom_created">%1$d min listos</string>
+    <string name="timer_custom_chip">Personalizado</string>
+    <string name="timer_strict_title">Modo estricto</string>
+    <string name="timer_strict_desc">Cada strike duplica la penalización.</string>
+    <string name="timer_picker_empty">Aún no hay paisajes sonoros desbloqueados.</string>
+    <string name="timer_picker_locked">Nivel %1$d</string>
+    <string name="timer_picker_selected">Seleccionado</string>
+    <string name="timer_session_aborted">Sesión terminada.</string>
+    <string name="timer_summary_failed">Guardado, pero el resumen no se pudo abrir.</string>
+    <string name="timer_token_left">Usar un token · quedan %1$d</string>
+    <string name="timer_token_none">Sin tokens hoy</string>
+    <string name="timer_notifications_denied">Puedes seguir concentrándote; los avisos se quedarán en la app.</string>
+    <string name="timer_preset_custom_name">%1$d min de concentración</string>
+    <string name="timer_minutes_value">%1$d min</string>
+    <string name="timer_sound_none">Sin paisaje sonoro</string>
+    <string name="timer_sound_none_sub">Una habitación en silencio</string>
+
+    <!-- Resumen: textos adicionales -->
+    <string name="summary_score_caption">puntuación</string>
+    <string name="summary_empty_title">Esa sesión ya no está.</string>
+    <string name="summary_empty_body">Puede que se haya eliminado del historial.</string>
+    <string name="summary_note_label">Una nota para después</string>
+    <string name="summary_sound_with">con %1$s</string>
+    <string name="summary_strike_dot">Strike a las %1$s</string>
+    <string name="summary_return_dot">Vuelta después de %1$s</string>
+    <string name="summary_timeline_empty">sin cogidas</string>
+    <string name="summary_xp_progress">Nivel %1$d</string>
+    <string name="summary_share_action">Compartir tarjeta</string>
+    <string name="summary_back_to_timer">Listo</string>
+    <string name="summary_share_text">Compartir texto</string>
+    <string name="summary_focused_value">%1$d min</string>
+
+    <!-- Historial: textos adicionales -->
+    <string name="history_status_completed">Completada</string>
+    <string name="history_status_incomplete">Terminada antes</string>
+    <string name="history_pickups">Cogidas</string>
+    <string name="history_pickup_detail">%1$d s · %2$s</string>
+    <string name="history_pickup_strike">Strike</string>
+    <string name="history_pickup_return">Vuelta</string>
+    <string name="history_delete_title">¿Eliminar esta sesión?</string>
+    <string name="history_delete_message">Se eliminarán la sesión y sus cogidas. No se puede deshacer.</string>
+    <string name="history_week_caption_format">%1$s · %2$s concentrado</string>
+    <plurals name="history_week_sessions">
+        <item quantity="one">%d sesión</item>
+        <item quantity="other">%d sesiones</item>
+    </plurals>
+
+    <!-- Perfil: textos adicionales -->
+    <string name="profile_screen_ring_level">Nv %1$d</string>
+    <string name="profile_screen_stat_value">%1$d</string>
+    <string name="profile_screen_achievement_tooltip">%1$s — %2$s</string>
+    <string name="profile_screen_claim_level_up">+%1$d XP · Nivel %2$d</string>
+    <string name="profile_screen_edit_preset">Editar preajuste</string>
+    <string name="profile_screen_delete_preset">Eliminar preajuste</string>
+    <string name="profile_screen_version">Hush %1$s</string>
+
+    <!-- Marca y tarjetas para compartir -->
+    <string name="onb_wordmark">HUSH</string>
+    <string name="onb_share_this_week">ESTA SEMANA</string>
+    <string name="onb_share_focus_block">BLOQUE DE CONCENTRACIÓN</string>
+    <string name="onb_share_avg_score">PUNTUACIÓN MEDIA</string>
+    <string name="onb_share_score">PUNTUACIÓN</string>
+    <string name="onb_share_focused_week">CONCENTRADO ESTA SEMANA</string>
+    <string name="onb_share_focused">CONCENTRADO</string>
+    <string name="onb_share_level_xp">NIVEL %1$d · %2$s XP</string>
+    <string name="onb_share_level_streak">NIVEL %1$d · %2$d DÍAS DE RACHA</string>
+    <string name="onb_share_sessions_streak">%1$d sesiones · mejor racha %2$d días</string>
+    <string name="onb_share_planned">%1$d MIN PLANIFICADOS</string>
+    <string name="onb_share_footer">Un lugar más tranquilo para concentrarte.</string>
+
+    <!-- Sonidos: textos adicionales -->
+    <string name="sounds_detail_link_freesound">Freesound</string>
+    <string name="sounds_detail_score_content">Puntuación %1$d</string>
+    <string name="sounds_detail_preview_time">%1$s / %2$s</string>
+    <plurals name="share_week_sessions">
+        <item quantity="one">%d sesión</item>
+        <item quantity="other">%d sesiones</item>
+    </plurals>
+    <plurals name="share_week_streak">
+        <item quantity="one">mejor racha de %d día</item>
+        <item quantity="other">mejor racha de %d días</item>
+    </plurals>
+    <string name="detail_share_text">Compartir texto</string>
+    <string name="detail_share_audio">Compartir audio de vista previa</string>
+    <string name="detail_share_audio_failed">No se pudo preparar ese archivo de audio.</string>
+    <string name="timer_minutes_chip">%1$dm</string>
+    <plurals name="history_days_value">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <string name="timer_mode_gentle">%1$d s de margen · modo suave</string>
+    <string name="timer_mode_strict">%1$d s de margen · modo estricto</string>
+    <plurals name="timer_tokens_left">
+        <item quantity="one">%d token disponible</item>
+        <item quantity="other">%d tokens disponibles</item>
+    </plurals>
+    <string name="timer_token_pause_sub">%1$s · vuelve a girarlo cuando quieras.</string>
+</resources>

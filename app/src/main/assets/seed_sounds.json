@@ -1,0 +1,458 @@
+[
+  {
+    "id": 900001,
+    "name": "Rain on a Tin Roof",
+    "description": "A steady, close rain drums softly on a tin roof, with gentle droplets and a warm hush underneath. Perfect for unwinding on a grey afternoon.",
+    "tags": [
+      "rain",
+      "cozy",
+      "steady"
+    ],
+    "durationSec": 240,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_rain",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_rain",
+    "category": "Rain",
+    "groupTag": "Nature",
+    "requiredLevel": 1
+  },
+  {
+    "id": 900002,
+    "name": "White Noise",
+    "description": "Pure, even white noise with a soft, rounded edge. It masks distractions without calling attention to itself, so your mind can settle.",
+    "tags": [
+      "white-noise",
+      "focus",
+      "sleep"
+    ],
+    "durationSec": 180,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_noise",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_noise",
+    "category": "White Noise",
+    "groupTag": "Noise",
+    "requiredLevel": 1
+  },
+  {
+    "id": 900003,
+    "name": "Soft",
+    "description": "A quieter, softer wash of noise for tender ears. Barely-there texture that smooths the room and lets sleep arrive on its own.",
+    "tags": [
+      "soft-noise",
+      "sleep",
+      "gentle"
+    ],
+    "durationSec": 300,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_noise",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_noise",
+    "category": "White Noise",
+    "groupTag": "Noise",
+    "requiredLevel": 3
+  },
+  {
+    "id": 900004,
+    "name": "Forest at Dawn",
+    "description": "Morning light through the canopy, a light rustle of leaves and a few shy birds greeting the day. Fresh, green and unhurried.",
+    "tags": [
+      "forest",
+      "birds",
+      "morning"
+    ],
+    "durationSec": 210,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_forest",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_forest",
+    "category": "Forest",
+    "groupTag": "Nature",
+    "requiredLevel": 3
+  },
+  {
+    "id": 900005,
+    "name": "Cafe Murmur",
+    "description": "Low, friendly voices blur into a warm murmur, cups settle and the room hums softly around you. A gentle corner of a busy day.",
+    "tags": [
+      "cafe",
+      "murmur",
+      "social"
+    ],
+    "durationSec": 195,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_cafe",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_cafe",
+    "category": "Cafe",
+    "groupTag": "Urban",
+    "requiredLevel": 1
+  },
+  {
+    "id": 900006,
+    "name": "Distant Thunder",
+    "description": "Far-off thunder rolls across a rain-washed horizon, low and unhurried. More a feeling than a threat, it invites you to stay inside.",
+    "tags": [
+      "thunder",
+      "rain",
+      "distant"
+    ],
+    "durationSec": 270,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_thunder",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_thunder",
+    "category": "Thunderstorm",
+    "groupTag": "Nature",
+    "requiredLevel": 3
+  },
+  {
+    "id": 900007,
+    "name": "Ocean Breathing",
+    "description": "Long, slow swells rise and fall like breath, soft foam dissolving on the shore. Let the tide set the pace of your evening.",
+    "tags": [
+      "ocean",
+      "waves",
+      "breathing"
+    ],
+    "durationSec": 240,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_ocean",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_ocean",
+    "category": "Ocean",
+    "groupTag": "Nature",
+    "requiredLevel": 1
+  },
+  {
+    "id": 900008,
+    "name": "Night Train",
+    "description": "A steady night train hums through quiet countryside, its soft clatter marking the miles. Dim lights, open fields and nowhere to be.",
+    "tags": [
+      "train",
+      "night",
+      "travel"
+    ],
+    "durationSec": 255,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_train",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_train",
+    "category": "Night Train",
+    "groupTag": "Urban",
+    "requiredLevel": 5
+  },
+  {
+    "id": 900009,
+    "name": "Library After Hours",
+    "description": "The library has emptied out. Only the room tone remains, with the occasional whisper of a turned page and a chair settling.",
+    "tags": [
+      "library",
+      "quiet",
+      "study"
+    ],
+    "durationSec": 180,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_library",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_library",
+    "category": "Library",
+    "groupTag": "Urban",
+    "requiredLevel": 1
+  },
+  {
+    "id": 900010,
+    "name": "Campfire",
+    "description": "Embers tick and settle beneath a low, warm crackle. The night is cool, the fire is kind, and there is no reason to hurry.",
+    "tags": [
+      "campfire",
+      "crackle",
+      "night"
+    ],
+    "durationSec": 225,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_campfire",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_campfire",
+    "category": "Campfire",
+    "groupTag": "Nature",
+    "requiredLevel": 1
+  },
+  {
+    "id": 900011,
+    "name": "Antarctic Wind",
+    "description": "A clean, wide wind sweeps across the ice, more air than force. Endless white, deep quiet and a sky that goes on forever.",
+    "tags": [
+      "wind",
+      "ice",
+      "vast"
+    ],
+    "durationSec": 240,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_wind",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_wind",
+    "category": "Wind",
+    "groupTag": "Nature",
+    "requiredLevel": 8
+  },
+  {
+    "id": 900012,
+    "name": "Tokyo Subway",
+    "description": "A low subway rumble, distant doors and the hush of a late carriage. Tokyo carries you home without asking anything of you.",
+    "tags": [
+      "subway",
+      "tokyo",
+      "night"
+    ],
+    "durationSec": 210,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_subway",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_subway",
+    "category": "Subway",
+    "groupTag": "Urban",
+    "requiredLevel": 8
+  },
+  {
+    "id": 900013,
+    "name": "Monastery Bells",
+    "description": "A low bell tone blooms into the cloister and slowly fades, leaving the stone and the silence a little warmer than before.",
+    "tags": [
+      "monastery",
+      "bells",
+      "calm"
+    ],
+    "durationSec": 280,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_monastery",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_monastery",
+    "category": "Monastery",
+    "groupTag": "Urban",
+    "requiredLevel": 5
+  },
+  {
+    "id": 900014,
+    "name": "Rain on Leaves",
+    "description": "Soft rain gathers on leaves and drips from branch to branch, a fine green patter with no urgency at all.",
+    "tags": [
+      "rain",
+      "leaves",
+      "nature"
+    ],
+    "durationSec": 200,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_rain",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_leaves",
+    "category": "Rain",
+    "groupTag": "Nature",
+    "requiredLevel": 3
+  },
+  {
+    "id": 900015,
+    "name": "Quiet Static",
+    "description": "A faint, velvety static, like a radio tuned between stations in another room. Quiet enough to disappear into.",
+    "tags": [
+      "static",
+      "focus",
+      "quiet"
+    ],
+    "durationSec": 300,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_noise",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_static",
+    "category": "White Noise",
+    "groupTag": "Noise",
+    "requiredLevel": 8
+  },
+  {
+    "id": 900016,
+    "name": "Harbor Fog",
+    "description": "Fog wraps the harbour in soft grey. Water moves somewhere beyond the pier, and the whole city seems to lower its voice.",
+    "tags": [
+      "harbor",
+      "fog",
+      "water"
+    ],
+    "durationSec": 230,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_ocean",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_harbor",
+    "category": "Ocean",
+    "groupTag": "Urban",
+    "requiredLevel": 12
+  },
+  {
+    "id": 900017,
+    "name": "Pine Wind",
+    "description": "Wind combs through a stand of pines, high and low, near and far. Resin, cool air and a slow, steady sway.",
+    "tags": [
+      "pine",
+      "wind",
+      "forest"
+    ],
+    "durationSec": 240,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_wind",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_pine",
+    "category": "Forest",
+    "groupTag": "Nature",
+    "requiredLevel": 8
+  },
+  {
+    "id": 900018,
+    "name": "Reading Room",
+    "description": "A hushed reading room: paper, dust and warm light. Every small sound is softened by shelves and stillness.",
+    "tags": [
+      "library",
+      "reading",
+      "hush"
+    ],
+    "durationSec": 165,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_library",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_reading",
+    "category": "Library",
+    "groupTag": "Urban",
+    "requiredLevel": 5
+  },
+  {
+    "id": 900019,
+    "name": "Glacier Wind",
+    "description": "Cold air pours off the glacier in long, glassy waves. Clean, blue-white and endlessly patient.",
+    "tags": [
+      "glacier",
+      "wind",
+      "cold"
+    ],
+    "durationSec": 260,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_wind",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_glacier",
+    "category": "Wind",
+    "groupTag": "Nature",
+    "requiredLevel": 8
+  },
+  {
+    "id": 900020,
+    "name": "Shibuya Rain",
+    "description": "Rain on a busy Tokyo street, softened by distance and neon. A million small journeys continue while you stand still.",
+    "tags": [
+      "rain",
+      "tokyo",
+      "urban"
+    ],
+    "durationSec": 205,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_rain",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_rush",
+    "category": "Rain",
+    "groupTag": "Urban",
+    "requiredLevel": 12
+  },
+  {
+    "id": 900021,
+    "name": "Stone Cloister",
+    "description": "Footsteps fade along a stone cloister and the arches hold the last of the afternoon. Cool shade, worn flags and quiet.",
+    "tags": [
+      "cloister",
+      "stone",
+      "quiet"
+    ],
+    "durationSec": 290,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_monastery",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_cloister",
+    "category": "Monastery",
+    "groupTag": "Urban",
+    "requiredLevel": 8
+  },
+  {
+    "id": 900022,
+    "name": "Dawn Chorus",
+    "description": "The first birds of morning answer one another across the treetops. Light grows, the air warms, and the day begins gently.",
+    "tags": [
+      "birds",
+      "dawn",
+      "forest"
+    ],
+    "durationSec": 220,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_forest",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_dawn",
+    "category": "Forest",
+    "groupTag": "Nature",
+    "requiredLevel": 12
+  },
+  {
+    "id": 900023,
+    "name": "Mountain Stream",
+    "description": "A mountain stream threads over stones, bright and clear, with a cool mist rising from the water. Walk beside it as long as you like.",
+    "tags": [
+      "stream",
+      "water",
+      "forest"
+    ],
+    "durationSec": 250,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_rain",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_stream",
+    "category": "Forest",
+    "groupTag": "Nature",
+    "requiredLevel": 12
+  },
+  {
+    "id": 900024,
+    "name": "Storm on the Horizon",
+    "description": "A storm gathers far out on the horizon, its low thunder barely reaching you. The air is electric, but you are safe and warm.",
+    "tags": [
+      "storm",
+      "thunder",
+      "distant"
+    ],
+    "durationSec": 275,
+    "username": "Hush Studio",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseLabel": "CC0 1.0",
+    "previewUrl": "android.resource://com.hush.focus/raw/seed_thunder",
+    "waveformUrl": "android.resource://com.hush.focus/drawable/wave_distant_storm",
+    "category": "Thunderstorm",
+    "groupTag": "Nature",
+    "requiredLevel": 12
+  }
+]

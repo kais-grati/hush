@@ -1,0 +1,5 @@
+Hush unit tests (JUnit4)
+================================
+TOTAL: 63 tests, 0 failures, 0 errors, 0 skipped
+
+Per-class XML files are in docs/unit-test-results/.

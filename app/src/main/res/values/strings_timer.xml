@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timer_idle_title">A small block of quiet.</string>
+    <string name="timer_idle_sub">Choose a sound, then place your phone face-down.</string>
+    <string name="timer_minutes_caption">minutes</string>
+    <string name="timer_seconds_caption">seconds</string>
+    <string name="timer_left_caption">left</string>
+    <string name="timer_no_streak">No streak yet</string>
+    <string name="timer_level_short">Lv %1$d</string>
+    <string name="timer_top_separator">·</string>
+    <plurals name="timer_streak_days">
+        <item quantity="one">%d day streak</item>
+        <item quantity="other">%d day streak</item>
+    </plurals>
+    <string name="timer_choose_sound">Choose a soundscape</string>
+    <string name="timer_custom_title">Custom length</string>
+    <string name="timer_custom_hint">Minutes (1–180)</string>
+    <string name="timer_custom_invalid">Use a number between 1 and 180.</string>
+    <string name="timer_custom_created">%1$d min ready</string>
+    <string name="timer_custom_chip">Custom</string>
+    <string name="timer_strict_title">Strict mode</string>
+    <string name="timer_strict_desc">Each strike doubles the penalty.</string>
+    <string name="timer_picker_empty">No soundscapes unlocked yet.</string>
+    <string name="timer_picker_locked">Level %1$d</string>
+    <string name="timer_picker_selected">Selected</string>
+    <string name="timer_session_aborted">Session ended.</string>
+    <string name="timer_summary_failed">Saved, but the summary couldn\'t open.</string>
+    <string name="timer_token_left">Use a token · %1$d left</string>
+    <string name="timer_token_none">No tokens today</string>
+    <string name="timer_notifications_denied">You can still focus; warnings will stay inside the app.</string>
+    <string name="timer_preset_custom_name">%1$d min focus</string>
+    <string name="timer_minutes_value">%1$d min</string>
+    <string name="timer_sound_none">No soundscape</string>
+    <string name="timer_sound_none_sub">A quiet room</string>
+    <string name="timer_minutes_chip">%1$dm</string>
+    <string name="timer_mode_gentle">%1$d s grace · gentle mode</string>
+    <string name="timer_mode_strict">%1$d s grace · strict mode</string>
+    <plurals name="timer_tokens_left">
+        <item quantity="one">%d token left</item>
+        <item quantity="other">%d tokens left</item>
+    </plurals>
+    <string name="timer_token_pause_sub">%1$s · flip back when you\'re ready.</string>
+</resources>

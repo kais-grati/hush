@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:background="@drawable/bg_row_press"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/picker_name"
+            style="@style/TextAppearance.Hush.Headline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            tools:text="Rain on a Tin Roof" />
+
+        <TextView
+            android:id="@+id/picker_sub"
+            style="@style/TextAppearance.Hush.Footnote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            tools:text="Nature · Level 1" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/picker_check"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/timer_picker_selected"
+        android:src="@drawable/ic_check"
+        android:visibility="gone"
+        app:tint="@color/accent"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/picker_lock"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_lock"
+        android:visibility="gone"
+        app:tint="@color/textTertiary"
+        tools:visibility="visible" />
+</LinearLayout>

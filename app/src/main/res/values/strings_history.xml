@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_status_completed">Completed</string>
+    <string name="history_status_incomplete">Ended early</string>
+    <string name="history_pickups">Pickups</string>
+    <string name="history_pickup_detail">%1$d s · %2$s</string>
+    <string name="history_pickup_strike">Strike</string>
+    <string name="history_pickup_return">Return</string>
+    <string name="history_delete_title">Delete this session?</string>
+    <string name="history_delete_message">This removes the session and its pickups. It can\'t be undone.</string>
+    <string name="history_week_caption_format">%1$s · %2$s focused</string>
+    <plurals name="history_week_sessions">
+        <item quantity="one">%d session</item>
+        <item quantity="other">%d sessions</item>
+    </plurals>
+    <plurals name="history_days_value">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+</resources>

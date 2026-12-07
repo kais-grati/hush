@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hush</string>
+
+    <!-- Navigation -->
+    <string name="nav_timer">Timer</string>
+    <string name="nav_sounds">Sounds</string>
+    <string name="nav_history">History</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Common actions -->
+    <string name="action_start">Start</string>
+    <string name="action_share">Share</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_done">Done</string>
+    <string name="action_add">Add</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_end_session">End session</string>
+    <string name="action_use_token">Use a token</string>
+    <string name="action_share_week">Share my week</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_not_now">Not now</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Timer -->
+    <string name="timer_focus_label">Focus</string>
+    <string name="timer_duration_caption">minutes</string>
+    <string name="timer_start">Start focus</string>
+    <string name="timer_arming_title">Place your phone face-down.</string>
+    <string name="timer_arming_sub">The timer starts when it\'s dark-side up.</string>
+    <string name="timer_running_title">Stay with it.</string>
+    <string name="timer_running_sub">%1$s, playing softly</string>
+    <string name="timer_grace_title">Put it back to stay on track</string>
+    <string name="timer_grace_sub">A strike in %1$d s</string>
+    <string name="timer_waiting_title">Strike %1$d. +%2$d s.</string>
+    <string name="timer_waiting_sub">Place it face-down to continue.</string>
+    <string name="timer_token_title">Paused with a token</string>
+    <string name="timer_token_sub">Flip back when you\'re ready.</string>
+    <string name="timer_paused_title">Paused</string>
+    <string name="timer_paused_sub">Your timer is frozen.</string>
+    <string name="timer_remaining">%1$s remaining</string>
+    <string name="timer_planned">%1$d min</string>
+    <string name="timer_strikes_none">No strikes</string>
+    <plurals name="timer_strikes">
+        <item quantity="one">%d strike</item>
+        <item quantity="other">%d strikes</item>
+    </plurals>
+    <string name="timer_sound_pick">Soundscape</string>
+    <string name="timer_presets">Duration</string>
+    <string name="timer_custom">Custom</string>
+    <string name="timer_strict_badge">Strict</string>
+    <string name="timer_end_title">End this block?</string>
+    <string name="timer_end_message">This session won\'t count and you won\'t earn XP.</string>
+    <string name="timer_end_confirm">End it</string>
+    <string name="timer_waiting_dark">Waiting for face-down</string>
+    <string name="timer_grace_action">Use a token</string>
+    <string name="timer_notifications_title">Stay in the loop</string>
+    <string name="timer_notifications_message">Hush needs notifications to warn you during a session. You can skip this and still focus.</string>
+    <string name="timer_notifications_allow">Allow</string>
+    <string name="timer_session_started">Focus block started</string>
+    <string name="timer_session_ended">Session ended</string>
+    <string name="timer_end_early">End early</string>
+    <string name="timer_no_sound">No sound</string>
+    <string name="timer_strict_on">Strict</string>
+
+    <!-- Sounds -->
+    <string name="sounds_title">Sounds</string>
+    <string name="sounds_subtitle">Curated for deep work</string>
+    <string name="sounds_filter_all">All</string>
+    <string name="sounds_filter_nature">Nature</string>
+    <string name="sounds_filter_urban">Urban</string>
+    <string name="sounds_filter_noise">Noise</string>
+    <string name="sounds_filter_favorites">Favourites</string>
+    <string name="sounds_last_updated">Last updated %1$s</string>
+    <string name="sounds_offline">Offline</string>
+    <string name="sounds_syncing">Refreshing soundscapes…</string>
+    <string name="sounds_sync_failed">Couldn\'t refresh. Showing what you have.</string>
+    <string name="sounds_locked">Reach level %1$d</string>
+    <string name="sounds_locked_message">This soundscape opens at level %1$d. You can preview it now.</string>
+    <string name="sounds_empty_title">No soundscapes here yet.</string>
+    <string name="sounds_empty_body">Pull down to try again.</string>
+    <string name="sounds_favorites_empty_title">No favourites yet.</string>
+    <string name="sounds_favorites_empty_body">Tap the heart on a soundscape you love.</string>
+    <string name="sounds_duration">%1$d:%2$02d</string>
+    <string name="sounds_play_preview">Play preview</string>
+    <string name="sounds_pause_preview">Pause preview</string>
+    <string name="sounds_tag_separator">%1$s · %2$s</string>
+    <string name="sounds_minutes">%d min</string>
+
+    <!-- Sound detail -->
+    <string name="detail_by">by %1$s</string>
+    <string name="detail_license">Licence: %1$s</string>
+    <string name="detail_description">About this sound</string>
+    <string name="detail_sessions">Your sessions with this sound</string>
+    <string name="detail_no_sessions">No sessions with this one yet.</string>
+    <string name="detail_start">Start a session</string>
+    <string name="detail_share">Share</string>
+    <string name="detail_favorite">Favourite</string>
+    <string name="detail_unfavorite">Remove from favourites</string>
+    <string name="detail_open_license">Open licence</string>
+    <string name="detail_open_freesound">Open on Freesound</string>
+    <string name="detail_seek">Preview position</string>
+    <string name="detail_preview">Preview</string>
+    <string name="detail_preview_failed">Couldn\'t play that preview.</string>
+    <string name="detail_score_badge">%d</string>
+    <string name="detail_minutes_short">%d min</string>
+
+    <!-- Summary -->
+    <string name="summary_title">Focus block</string>
+    <string name="summary_held">You held your focus for %1$s.</string>
+    <string name="summary_score">Score</string>
+    <string name="summary_xp_gain">+%1$d XP</string>
+    <string name="summary_level_up">Level %1$d. A little more room.</string>
+    <string name="summary_timeline">Strike timeline</string>
+    <string name="summary_clean">A clean block. Nothing to undo.</string>
+    <string name="summary_note_hint">A line to remember this by.</string>
+    <string name="summary_save_note">Save note</string>
+    <string name="summary_share_card">Share card</string>
+    <string name="summary_done">Done</string>
+    <string name="summary_focused_minutes">%d min focused</string>
+    <string name="summary_note_saved">Note saved</string>
+    <string name="summary_share_ready">Card ready to share</string>
+    <string name="summary_share_failed">Couldn\'t make the card just now.</string>
+    <string name="summary_strikes_label">%d strikes</string>
+    <string name="summary_perfect">A perfect block.</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_week">This week</string>
+    <string name="history_week_minutes">%1$d min</string>
+    <string name="history_week_caption">%1$d sessions · %2$s focused</string>
+    <string name="history_heatmap">When you pick up</string>
+    <string name="history_heatmap_sub">Pickups by hour of day</string>
+    <string name="history_records">Personal records</string>
+    <string name="history_record_longest">Longest session</string>
+    <string name="history_record_streak">Best streak</string>
+    <string name="history_record_score">Best score</string>
+    <string name="history_sessions">Sessions</string>
+    <string name="history_empty_title">No sessions yet.</string>
+    <string name="history_empty_body">Your first one starts with a flip.</string>
+    <string name="history_session">Session</string>
+    <string name="history_session_note">Note</string>
+    <string name="history_session_note_hint">Add a note</string>
+    <string name="history_session_delete">Delete session</string>
+    <string name="history_session_deleted">Session deleted</string>
+    <string name="history_session_saved">Note saved</string>
+    <string name="history_no_pickups">No pickups. Beautiful.</string>
+    <string name="history_pickup">Picked up at %1$s</string>
+    <string name="history_avg_score">Avg score</string>
+    <string name="history_min_short">%d min</string>
+    <string name="history_days_short">%d days</string>
+    <string name="history_score">%d</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_level">Level %1$d</string>
+    <string name="profile_xp_progress">%1$d / %2$d XP</string>
+    <string name="profile_xp_to_next">%1$d XP to level %2$d</string>
+    <string name="profile_stats_streak">Streak</string>
+    <string name="profile_stats_freezes">Freezes</string>
+    <string name="profile_stats_tokens">Tokens</string>
+    <string name="profile_stats_sessions">Sessions</string>
+    <string name="profile_achievements">Achievements</string>
+    <string name="profile_achievements_count">%1$d of %2$d</string>
+    <string name="profile_quests">Today</string>
+    <string name="profile_quests_claim">Claim</string>
+    <string name="profile_quests_claimed">Claimed</string>
+    <string name="profile_quest_progress">%1$d / %2$d</string>
+    <string name="profile_presets">My presets</string>
+    <string name="profile_presets_add">New preset</string>
+    <string name="profile_settings">Settings</string>
+    <string name="profile_setting_strict">Strict mode by default</string>
+    <string name="profile_setting_grace">Grace period</string>
+    <string name="profile_setting_grace_value">%d seconds</string>
+    <string name="profile_setting_haptics">Haptics</string>
+    <string name="profile_setting_sound">Sound on start</string>
+    <string name="profile_share_week">Share my week</string>
+    <string name="profile_guest">Guest</string>
+    <string name="profile_sign_out_title">Sign out?</string>
+    <string name="profile_sign_out_message">Your local profile stays on this phone. You can sign back in any time.</string>
+    <string name="profile_sign_out_confirm">Sign out</string>
+    <string name="profile_preset_name">Name</string>
+    <string name="profile_preset_minutes">Minutes</string>
+    <string name="profile_preset_strict">Strict mode</string>
+    <string name="profile_preset_new">New preset</string>
+    <string name="profile_preset_edit">Edit preset</string>
+    <string name="profile_preset_delete_title">Delete preset?</string>
+    <string name="profile_preset_delete_message">This only removes the preset.</string>
+    <string name="profile_preset_invalid">Give it a name and 1 to 180 minutes.</string>
+    <string name="profile_presets_empty">No presets. Make one for your usual block.</string>
+    <string name="profile_no_quests">Today\'s quests are on their way.</string>
+    <string name="profile_streak_days">%1$d</string>
+    <string name="profile_freezes_value">%1$d of 2</string>
+    <string name="profile_tokens_value">%1$d</string>
+
+    <!-- Achievements -->
+    <string name="achievement_first_flip">First Flip</string>
+    <string name="achievement_first_flip_desc">Finish your first focus block.</string>
+    <string name="achievement_monk_mode">Monk Mode</string>
+    <string name="achievement_monk_mode_desc">60 minutes. Zero strikes.</string>
+    <string name="achievement_night_owl">Night Owl</string>
+    <string name="achievement_night_owl_desc">Start after 23:00 and finish.</string>
+    <string name="achievement_early_bird">Early Bird</string>
+    <string name="achievement_early_bird_desc">Begin before 06:00.</string>
+    <string name="achievement_iron_phone">Iron Phone</string>
+    <string name="achievement_iron_phone_desc">Ten clean sessions in a row.</string>
+    <string name="achievement_phoenix">Phoenix</string>
+    <string name="achievement_phoenix_desc">Come back from the grace period five times.</string>
+    <string name="achievement_comeback">Comeback</string>
+    <string name="achievement_comeback_desc">Return after a week away.</string>
+    <string name="achievement_level_5">Level 5</string>
+    <string name="achievement_level_5_desc">Reach level 5.</string>
+    <string name="achievement_level_10">Level 10</string>
+    <string name="achievement_level_10_desc">Reach level 10.</string>
+
+    <!-- Quests -->
+    <string name="quest_complete_sessions_title">Complete 3 focus blocks</string>
+    <string name="quest_complete_sessions_desc">Three small promises to yourself.</string>
+    <string name="quest_try_new_sound_title">Try a new soundscape</string>
+    <string name="quest_try_new_sound_desc">Find a sound you haven\'t sat with yet.</string>
+    <string name="quest_low_strikes_title">Finish with at most 1 strike</string>
+    <string name="quest_low_strikes_desc">Keep one block nearly clean.</string>
+    <string name="quest_reward">+%d XP</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Start focusing</string>
+    <string name="onboarding_1_eyebrow">ONE</string>
+    <string name="onboarding_1_title">Turn it over.</string>
+    <string name="onboarding_1_body">Place your phone face-down and Hush begins. Out of sight, out of mind.</string>
+    <string name="onboarding_2_eyebrow">TWO</string>
+    <string name="onboarding_2_title">Stay with it.</string>
+    <string name="onboarding_2_body">Lift your phone and a gentle grace period starts. Put it back and nothing changes.</string>
+    <string name="onboarding_3_eyebrow">THREE</string>
+    <string name="onboarding_3_title">Make it a habit.</string>
+    <string name="onboarding_3_body">Earn XP, keep a streak, and unlock new soundscapes.</string>
+    <string name="onboarding_demo_waiting">Flip your phone face-down.</string>
+    <string name="onboarding_demo_done">That\'s it. It\'s listening.</string>
+    <string name="onboarding_demo_hint">A small live demo, no commitment.</string>
+
+    <!-- Login -->
+    <string name="login_title">A quieter place to focus.</string>
+    <string name="login_subtitle">Your profile stays on this phone.</string>
+    <string name="login_name">Name</string>
+    <string name="login_password">Password</string>
+    <string name="login_keep_signed_in">Keep me signed in</string>
+    <string name="login_sign_in">Sign in</string>
+    <string name="login_register">Create profile</string>
+    <string name="login_switch_to_register">New here? Create a profile</string>
+    <string name="login_switch_to_sign_in">Already have a profile? Sign in</string>
+    <string name="login_error_empty">Fill in both fields.</string>
+    <string name="login_error_exists">That name is already taken.</string>
+    <string name="login_error_wrong">That name and password don\'t match.</string>
+    <string name="login_error_short_password">Use at least 4 characters for the password.</string>
+    <string name="login_local_note">Local profile. Nothing leaves your phone.</string>
+    <string name="login_skip">Continue without a profile</string>
+    <string name="login_welcome">Welcome, %1$s</string>
+    <string name="login_back">Back to Hush</string>
+
+    <!-- Notifications -->
+    <string name="channel_session_ongoing_name">Focus in progress</string>
+    <string name="channel_session_ongoing_desc">Quiet controls while a block is running.</string>
+    <string name="channel_session_alerts_name">Pickup alerts</string>
+    <string name="channel_session_alerts_desc">Warnings when you lift your phone.</string>
+    <string name="channel_session_done_name">Completed blocks</string>
+    <string name="channel_session_done_desc">A quiet note when a focus block ends.</string>
+    <string name="channel_progress_name">Progress</string>
+    <string name="channel_progress_desc">Achievements, levels and evening reminders.</string>
+    <string name="channel_sync_name">Library updates</string>
+    <string name="channel_sync_desc">New soundscapes, occasionally.</string>
+    <string name="notif_foreground_title">%1$s</string>
+    <string name="notif_foreground_text">%1$s remaining · %2$s</string>
+    <string name="notif_foreground_arming">Waiting for face-down</string>
+    <string name="notif_foreground_paused">Paused</string>
+    <string name="notif_foreground_grace">Put it back · %1$d s</string>
+    <string name="notif_foreground_waiting">Strike %1$d · place it face-down</string>
+    <string name="notif_action_token">Use token</string>
+    <string name="notif_lift_title">Phone lifted</string>
+    <string name="notif_lift_text">Put it back within %1$d seconds.</string>
+    <string name="notif_strike_title">Strike %1$d</string>
+    <string name="notif_strike_text">+%1$d s added. Place it face-down to continue.</string>
+    <string name="notif_done_title">Focus block done</string>
+    <string name="notif_done_text">Score %1$d. Take 5 minutes.</string>
+    <string name="notif_achievement_title">Achievement unlocked</string>
+    <string name="notif_achievement_text">%1$s. Small steps, kept.</string>
+    <string name="notif_level_title">Level %1$d</string>
+    <string name="notif_level_text">A little more room to focus.</string>
+    <string name="notif_quest_title">Your day is still open</string>
+    <string name="notif_quest_text">One focus block keeps the streak alive.</string>
+    <string name="notif_sync_title">New soundscapes</string>
+    <string name="notif_sync_text">A few new sounds arrived for your next block.</string>
+    <string name="notif_token_used_title">Token used</string>
+    <string name="notif_token_used_text">No strike. Flip back when you\'re ready.</string>
+    <string name="notif_resume_title">Ready when you are</string>
+    <string name="notif_resume_text">Place your phone face-down to pick the block back up.</string>
+    <string name="notif_empty">Hush</string>
+
+    <!-- Sharing -->
+    <string name="share_chooser_title">Share</string>
+    <string name="share_text_week">This week on Hush: %1$s · %2$s focused · avg score %3$d · %4$s</string>
+    <plurals name="share_week_sessions">
+        <item quantity="one">%d session</item>
+        <item quantity="other">%d sessions</item>
+    </plurals>
+    <plurals name="share_week_streak">
+        <item quantity="one">best streak %d day</item>
+        <item quantity="other">best streak %d days</item>
+    </plurals>
+    <string name="share_text_sound">%1$s by %2$s · https://freesound.org/s/%3$d/</string>
+    <string name="share_text_sound_seed">%1$s by %2$s · a Hush soundscape</string>
+    <string name="detail_share_text">Share text</string>
+    <string name="detail_share_audio">Share preview audio</string>
+    <string name="detail_share_audio_failed">Couldn\'t prepare that audio file.</string>
+    <string name="share_text_score">I focused for %1$s with Hush. Score %2$d.</string>
+    <string name="share_card_title">Hush</string>
+    <string name="share_card_week">This week</string>
+    <string name="share_card_focused">focused</string>
+    <string name="share_card_streak">day streak</string>
+    <string name="share_card_nothing">No sessions to share yet.</string>
+    <string name="share_no_app">No app can share this right now.</string>
+
+    <!-- Offline and sync -->
+    <string name="offline_now">Just now</string>
+    <string name="offline_minutes_ago">%d min ago</string>
+    <string name="offline_hours_ago">%d h ago</string>
+    <string name="offline_days_ago">%d d ago</string>
+    <string name="offline_last_updated">Updated %1$s</string>
+    <string name="offline_pill">Offline</string>
+    <string name="sync_error">Couldn\'t reach the sound library.</string>
+    <string name="sync_done">Soundscapes refreshed.</string>
+    <string name="error_generic">Something went wrong. Try again.</string>
+    <string name="error_no_network">You\'re offline. Cached content is still here.</string>
+    <string name="loading">Loading…</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_timer_ring">%1$d minutes remaining, %2$d strikes</string>
+    <string name="a11y_timer_ring_clean">%1$d minutes remaining, no strikes</string>
+    <string name="a11y_grace">Phone lifted. %1$d seconds left.</string>
+    <string name="a11y_sound_art">Waveform for %1$s</string>
+    <string name="a11y_play_preview">Play preview of %1$s</string>
+    <string name="a11y_pause_preview">Pause preview of %1$s</string>
+    <string name="a11y_locked">Locked until level %1$d</string>
+    <string name="a11y_favourite">Favourite</string>
+    <string name="a11y_share">Share</string>
+    <string name="a11y_back">Back</string>
+    <string name="a11y_achievement_unlocked">Achievement unlocked: %1$s</string>
+    <string name="a11y_offline">You are offline. Showing saved soundscapes.</string>
+    <string name="a11y_token">Emergency token, %1$d remaining</string>
+    <string name="a11y_ring_label">Focus timer</string>
+</resources>

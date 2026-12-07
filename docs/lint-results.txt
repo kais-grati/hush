@@ -1,0 +1,1100 @@
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/design/HushCircleFrame.kt:47: Warning: By convention, the custom view (HushCircleFrame) and the declare-styleable (SquircleView) should have the same name (various editor features rely on this convention) [CustomViewStyleable]
+        val a = context.obtainStyledAttributes(attrs, R.styleable.SquircleView)
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/design/SquircleButton.kt:33: Warning: By convention, the custom view (SquircleButton) and the declare-styleable (SquircleView) should have the same name (various editor features rely on this convention) [CustomViewStyleable]
+        val a = context.obtainStyledAttributes(attrs, R.styleable.SquircleView)
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/design/SquircleFrameLayout.kt:49: Warning: By convention, the custom view (SquircleFrameLayout) and the declare-styleable (SquircleView) should have the same name (various editor features rely on this convention) [CustomViewStyleable]
+        val a = context.obtainStyledAttributes(attrs, R.styleable.SquircleView)
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/design/SquircleTextView.kt:36: Warning: By convention, the custom view (SquircleTextView) and the declare-styleable (SquircleView) should have the same name (various editor features rely on this convention) [CustomViewStyleable]
+        val a = context.obtainStyledAttributes(attrs, R.styleable.SquircleView)
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "CustomViewStyleable":
+   The convention for custom views is to use a declare-styleable whose name
+   matches the custom view class name. The IDE relies on this convention such
+   that for example code completion can be offered for attributes in a custom
+   view in layout XML resource files.
+
+   (Similarly, layout parameter classes should use the suffix _Layout.)
+
+/home/kais/HushApp/app/src/main/java/com/hush/focus/session/Haptics.kt:50: Warning: Field requires API level 31 (current min is 30): android.os.VibrationEffect.Composition#PRIMITIVE_LOW_TICK [InlinedApi]
+                    .addPrimitive(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, 0.45f, 0)
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/java/com/hush/focus/session/Haptics.kt:51: Warning: Field requires API level 31 (current min is 30): android.os.VibrationEffect.Composition#PRIMITIVE_LOW_TICK [InlinedApi]
+                    .addPrimitive(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, 0.55f, 90)
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+/home/kais/HushApp/app/build.gradle.kts:25: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 35
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/kais/HushApp/app/src/main/AndroidManifest.xml:19: Warning: Attribute enableOnBackInvokedCallback is only used in API level 33 and higher (current min is 26) [UnusedAttribute]
+        android:enableOnBackInvokedCallback="true"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/kais/HushApp/app/src/main/res/drawable/ic_glow.xml:3: Warning: Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more [VectorRaster]
+    android:width="320dp" android:height="320dp"
+                   ~~~~~
+
+   Explanation for issues of type "VectorRaster":
+   Vector icons require API 21 or API 24 depending on used features, but when
+   minSdkVersion is less than 21 or 24 and Android Gradle plugin 1.4 or higher
+   is used, a vector drawable placed in the drawable folder is automatically
+   moved to drawable-anydpi-v21 or drawable-anydpi-v24 and bitmap images are
+   generated for different screen resolutions for backwards compatibility.
+
+   However, there are some limitations to this raster image generation, and
+   this lint check flags elements and attributes that are not fully supported.
+   You should manually check whether the generated output is acceptable for
+   those older devices.
+
+/home/kais/HushApp/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
+agp = "8.7.3"
+      ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
+agp = "8.7.3"
+      ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.7.3 is available: 9.5.3 [AndroidGradlePluginVersion]
+agp = "8.7.3"
+      ~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+/home/kais/HushApp/gradle/libs.versions.toml:5: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1 [GradleDependency]
+coreKtx = "1.15.0"
+          ~~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:5: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1 [GradleDependency]
+coreKtx = "1.15.0"
+          ~~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:5: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1 [GradleDependency]
+coreKtx = "1.15.0"
+          ~~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:6: Warning: A newer version of androidx.appcompat:appcompat than 1.7.0 is available: 1.8.0 [GradleDependency]
+appcompat = "1.7.0"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:6: Warning: A newer version of androidx.appcompat:appcompat than 1.7.0 is available: 1.8.0 [GradleDependency]
+appcompat = "1.7.0"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:6: Warning: A newer version of androidx.appcompat:appcompat than 1.7.0 is available: 1.8.0 [GradleDependency]
+appcompat = "1.7.0"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:7: Warning: A newer version of com.google.android.material:material than 1.12.0 is available: 1.14.0 [GradleDependency]
+material = "1.12.0"
+           ~~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:7: Warning: A newer version of com.google.android.material:material than 1.12.0 is available: 1.14.0 [GradleDependency]
+material = "1.12.0"
+           ~~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:7: Warning: A newer version of com.google.android.material:material than 1.12.0 is available: 1.14.0 [GradleDependency]
+material = "1.12.0"
+           ~~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:8: Warning: A newer version of androidx.constraintlayout:constraintlayout than 2.2.0 is available: 2.2.2 [GradleDependency]
+constraintlayout = "2.2.0"
+                   ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:8: Warning: A newer version of androidx.constraintlayout:constraintlayout than 2.2.0 is available: 2.2.2 [GradleDependency]
+constraintlayout = "2.2.0"
+                   ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:8: Warning: A newer version of androidx.constraintlayout:constraintlayout than 2.2.0 is available: 2.2.2 [GradleDependency]
+constraintlayout = "2.2.0"
+                   ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:9: Warning: A newer version of androidx.fragment:fragment-ktx than 1.8.5 is available: 1.9.1 [GradleDependency]
+fragment = "1.8.5"
+           ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:9: Warning: A newer version of androidx.fragment:fragment-ktx than 1.8.5 is available: 1.9.1 [GradleDependency]
+fragment = "1.8.5"
+           ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:9: Warning: A newer version of androidx.fragment:fragment-ktx than 1.8.5 is available: 1.9.1 [GradleDependency]
+fragment = "1.8.5"
+           ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-livedata-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-livedata-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-livedata-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:10: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.8.7"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:11: Warning: A newer version of androidx.navigation:navigation-fragment-ktx than 2.8.5 is available: 2.10.2 [GradleDependency]
+navigation = "2.8.5"
+             ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:11: Warning: A newer version of androidx.navigation:navigation-fragment-ktx than 2.8.5 is available: 2.10.2 [GradleDependency]
+navigation = "2.8.5"
+             ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:11: Warning: A newer version of androidx.navigation:navigation-fragment-ktx than 2.8.5 is available: 2.10.2 [GradleDependency]
+navigation = "2.8.5"
+             ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:11: Warning: A newer version of androidx.navigation:navigation-ui-ktx than 2.8.5 is available: 2.10.2 [GradleDependency]
+navigation = "2.8.5"
+             ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:11: Warning: A newer version of androidx.navigation:navigation-ui-ktx than 2.8.5 is available: 2.10.2 [GradleDependency]
+navigation = "2.8.5"
+             ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:11: Warning: A newer version of androidx.navigation:navigation-ui-ktx than 2.8.5 is available: 2.10.2 [GradleDependency]
+navigation = "2.8.5"
+             ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:12: Warning: A newer version of androidx.recyclerview:recyclerview than 1.3.2 is available: 1.4.0 [GradleDependency]
+recyclerview = "1.3.2"
+               ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:12: Warning: A newer version of androidx.recyclerview:recyclerview than 1.3.2 is available: 1.4.0 [GradleDependency]
+recyclerview = "1.3.2"
+               ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:12: Warning: A newer version of androidx.recyclerview:recyclerview than 1.3.2 is available: 1.4.0 [GradleDependency]
+recyclerview = "1.3.2"
+               ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:13: Warning: A newer version of androidx.swiperefreshlayout:swiperefreshlayout than 1.1.0 is available: 1.2.0 [GradleDependency]
+swiperefresh = "1.1.0"
+               ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:13: Warning: A newer version of androidx.swiperefreshlayout:swiperefreshlayout than 1.1.0 is available: 1.2.0 [GradleDependency]
+swiperefresh = "1.1.0"
+               ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:13: Warning: A newer version of androidx.swiperefreshlayout:swiperefreshlayout than 1.1.0 is available: 1.2.0 [GradleDependency]
+swiperefresh = "1.1.0"
+               ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:15: Warning: A newer version of androidx.dynamicanimation:dynamicanimation than 1.0.0 is available: 1.1.0 [GradleDependency]
+dynamicanimation = "1.0.0"
+                   ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:15: Warning: A newer version of androidx.dynamicanimation:dynamicanimation than 1.0.0 is available: 1.1.0 [GradleDependency]
+dynamicanimation = "1.0.0"
+                   ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:15: Warning: A newer version of androidx.dynamicanimation:dynamicanimation than 1.0.0 is available: 1.1.0 [GradleDependency]
+dynamicanimation = "1.0.0"
+                   ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-testing than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-testing than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:16: Warning: A newer version of androidx.room:room-testing than 2.6.1 is available: 2.8.5 [GradleDependency]
+room = "2.6.1"
+       ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:23: Warning: A newer version of androidx.media3:media3-datasource than 1.5.0 is available: 1.11.1 [GradleDependency]
+media3 = "1.5.0"
+         ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:23: Warning: A newer version of androidx.media3:media3-datasource than 1.5.0 is available: 1.11.1 [GradleDependency]
+media3 = "1.5.0"
+         ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:23: Warning: A newer version of androidx.media3:media3-datasource than 1.5.0 is available: 1.11.1 [GradleDependency]
+media3 = "1.5.0"
+         ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:23: Warning: A newer version of androidx.media3:media3-exoplayer than 1.5.0 is available: 1.11.1 [GradleDependency]
+media3 = "1.5.0"
+         ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:23: Warning: A newer version of androidx.media3:media3-exoplayer than 1.5.0 is available: 1.11.1 [GradleDependency]
+media3 = "1.5.0"
+         ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:23: Warning: A newer version of androidx.media3:media3-exoplayer than 1.5.0 is available: 1.11.1 [GradleDependency]
+media3 = "1.5.0"
+         ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:24: Warning: A newer version of androidx.datastore:datastore-preferences than 1.1.1 is available: 1.3.0 [GradleDependency]
+datastore = "1.1.1"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:24: Warning: A newer version of androidx.datastore:datastore-preferences than 1.1.1 is available: 1.3.0 [GradleDependency]
+datastore = "1.1.1"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:24: Warning: A newer version of androidx.datastore:datastore-preferences than 1.1.1 is available: 1.3.0 [GradleDependency]
+datastore = "1.1.1"
+            ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:27: Warning: A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0 [GradleDependency]
+androidxJunit = "1.2.1"
+                ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:27: Warning: A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0 [GradleDependency]
+androidxJunit = "1.2.1"
+                ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:27: Warning: A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0 [GradleDependency]
+androidxJunit = "1.2.1"
+                ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:28: Warning: A newer version of androidx.test.espresso:espresso-core than 3.6.1 is available: 3.7.0 [GradleDependency]
+espresso = "3.6.1"
+           ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:28: Warning: A newer version of androidx.test.espresso:espresso-core than 3.6.1 is available: 3.7.0 [GradleDependency]
+espresso = "3.6.1"
+           ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:28: Warning: A newer version of androidx.test.espresso:espresso-core than 3.6.1 is available: 3.7.0 [GradleDependency]
+espresso = "3.6.1"
+           ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:29: Warning: A newer version of androidx.test:core-ktx than 1.6.1 is available: 1.7.0 [GradleDependency]
+testCore = "1.6.1"
+           ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:29: Warning: A newer version of androidx.test:core-ktx than 1.6.1 is available: 1.7.0 [GradleDependency]
+testCore = "1.6.1"
+           ~~~~~~~
+/home/kais/HushApp/gradle/libs.versions.toml:29: Warning: A newer version of androidx.test:core-ktx than 1.6.1 is available: 1.7.0 [GradleDependency]
+testCore = "1.6.1"
+           ~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/home/kais/HushApp/app/src/main/AndroidManifest.xml:30: Warning: Expecting android:screenOrientation="unspecified" or "fullSensor" for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices [LockedOrientationActivity]
+            android:screenOrientation="portrait"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/AndroidManifest.xml:42: Warning: Expecting android:screenOrientation="unspecified" or "fullSensor" for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices [LockedOrientationActivity]
+            android:screenOrientation="portrait"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "LockedOrientationActivity":
+   The <activity> element should not be locked to any orientation so that
+   users can take advantage of the multi-window environments and larger
+   screens available on Android. To fix the issue, consider declaring the
+   corresponding activity element with `screenOrientation="unspecified"`or
+   fullSensor attribute.
+
+   https://developer.android.com/topic/arc/window-management
+
+/home/kais/HushApp/app/src/main/AndroidManifest.xml:30: Warning: Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed. [DiscouragedApi]
+            android:screenOrientation="portrait"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/AndroidManifest.xml:42: Warning: Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed. [DiscouragedApi]
+            android:screenOrientation="portrait"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DiscouragedApi":
+   Discouraged APIs are allowed and are not deprecated, but they may be unfit
+   for common use (e.g. due to slow performance or subtle behavior).
+
+/home/kais/HushApp/app/src/main/res/values-es/strings.xml:52: Warning: For locale "es" (Spanish) the following quantity should also be defined: many [MissingQuantity]
+    <plurals name="timer_strikes">
+    ^
+/home/kais/HushApp/app/src/main/res/values-es/strings.xml:358: Warning: For locale "es" (Spanish) the following quantity should also be defined: many [MissingQuantity]
+    <plurals name="timer_streak_days">
+    ^
+/home/kais/HushApp/app/src/main/res/values-es/strings.xml:408: Warning: For locale "es" (Spanish) the following quantity should also be defined: many [MissingQuantity]
+    <plurals name="history_week_sessions">
+    ^
+/home/kais/HushApp/app/src/main/res/values-es/strings.xml:440: Warning: For locale "es" (Spanish) the following quantity should also be defined: many [MissingQuantity]
+    <plurals name="share_week_sessions">
+    ^
+/home/kais/HushApp/app/src/main/res/values-es/strings.xml:444: Warning: For locale "es" (Spanish) the following quantity should also be defined: many [MissingQuantity]
+    <plurals name="share_week_streak">
+    ^
+/home/kais/HushApp/app/src/main/res/values-es/strings.xml:452: Warning: For locale "es" (Spanish) the following quantity should also be defined: many [MissingQuantity]
+    <plurals name="history_days_value">
+    ^
+/home/kais/HushApp/app/src/main/res/values-es/strings.xml:458: Warning: For locale "es" (Spanish) the following quantity should also be defined: many [MissingQuantity]
+    <plurals name="timer_tokens_left">
+    ^
+
+   Explanation for issues of type "MissingQuantity":
+   Different languages have different rules for grammatical agreement with
+   quantity. In English, for example, the quantity 1 is a special case. We
+   write "1 book", but for any other quantity we'd write "n books". This
+   distinction between singular and plural is very common, but other languages
+   make finer distinctions.
+
+   This lint check looks at each translation of a <plural> and makes sure that
+   all the quantity strings considered by the given language are provided by
+   this translation.
+
+   For example, an English translation must provide a string for
+   quantity="one". Similarly, a Czech translation must provide a string for
+   quantity="few".
+
+   https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
+
+/home/kais/HushApp/app/src/main/res/values/strings.xml:132: Warning: Formatting %d followed by words ("strikes"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="summary_strikes_label">%d strikes</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:139: Warning: Formatting %d followed by words ("sessions"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="history_week_caption">%1$d sessions · %2$s focused</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:159: Warning: Formatting %d followed by words ("days"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="history_days_short">%d days</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:182: Warning: Formatting %d followed by words ("seconds"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="profile_setting_grace_value">%d seconds</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:288: Warning: Formatting %d followed by words ("seconds"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="notif_lift_text">Put it back within %1$d seconds.</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:345: Warning: Formatting %d followed by words ("minutes"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="a11y_timer_ring">%1$d minutes remaining, %2$d strikes</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:346: Warning: Formatting %d followed by words ("minutes"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="a11y_timer_ring_clean">%1$d minutes remaining, no strikes</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:347: Warning: Formatting %d followed by words ("seconds"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="a11y_grace">Phone lifted. %1$d seconds left.</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:357: Warning: Formatting %d followed by words ("remaining"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="a11y_token">Emergency token, %1$d remaining</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings_onboarding.xml:16: Warning: Formatting %d followed by words ("sessions"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="onb_share_sessions_streak">%1$d sessions · best streak %2$d days</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings_timer.xml:28: Warning: Formatting %d followed by words ("left"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="timer_token_left">Use a token · %1$d left</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PluralsCandidate":
+   This lint check looks for potential errors in internationalization where
+   you have translated a message which involves a quantity and it looks like
+   other parts of the string may need grammatical changes.
+
+   For example, rather than something like this:
+     <string name="try_again">Try again in %d seconds.</string>
+   you should be using a plural:
+      <plurals name="try_again">
+           <item quantity="one">Try again in %d second</item>
+           <item quantity="other">Try again in %d seconds</item>
+       </plurals>
+   This will ensure that in other languages the right set of translations are
+   provided for the different quantity classes.
+
+   (This check depends on some heuristics, so it may not accurately determine
+   whether a string really should be a quantity. You can use tools:ignore to
+   filter out false positives.
+
+   https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
+
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/design/HourHeatmapView.kt:51: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+            val rect = RectF(l, t, l + cellW, t + cellH)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/design/WeeklyBarsView.kt:77: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                val barPath = Path().apply {
+                              ~~~~~~
+
+   Explanation for issues of type "DrawAllocation":
+   You should avoid allocating objects during a drawing or layout operation.
+   These are called frequently, so a smooth UI can be interrupted by garbage
+   collection pauses caused by the object allocations.
+
+   The way this is generally handled is to allocate the needed objects up
+   front and to reuse them for each drawing operation.
+
+   Some methods allocate memory on your behalf (such as Bitmap.create), and
+   these should be handled in the same way.
+
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/timer/SoundPickerSheet.kt:115: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+            notifyDataSetChanged()
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/timer/SoundPickerSheet.kt:120: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+            notifyDataSetChanged()
+            ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NotifyDataSetChanged":
+   The RecyclerView adapter's onNotifyDataSetChanged method does not specify
+   what about the data set has changed, forcing any observers to assume that
+   all existing items and structure may no longer be valid. `LayoutManager`s
+   will be forced to fully rebind and relayout all visible views.
+
+/home/kais/HushApp/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/kais/HushApp/app/src/main/res/layout/activity_login.xml:184: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+            <LinearLayout
+             ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/item_sound.xml:60: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+    <LinearLayout
+     ~~~~~~~~~~~~
+
+   Explanation for issues of type "UseCompoundDrawables":
+   A LinearLayout which contains an ImageView and a TextView can be more
+   efficiently handled as a compound drawable (a single TextView, using the
+   drawableTop, drawableLeft, drawableRight and/or drawableBottom attributes
+   to draw one or more images adjacent to the text).
+
+   If the two widgets are offset from each other with margins, this can be
+   replaced with a drawablePadding attribute.
+
+   There's a lint quickfix to perform this conversion in the Eclipse plugin.
+
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:276: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                <LinearLayout
+                 ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:359: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                <LinearLayout
+                 ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:442: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                <LinearLayout
+                 ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/view_sounds_skeleton.xml:10: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+    <LinearLayout
+     ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/view_sounds_skeleton.xml:45: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+    <LinearLayout
+     ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/view_sounds_skeleton.xml:80: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+    <LinearLayout
+     ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/view_sounds_skeleton.xml:115: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+    <LinearLayout
+     ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/view_sounds_skeleton.xml:150: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+    <LinearLayout
+     ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/view_sounds_skeleton.xml:185: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+    <LinearLayout
+     ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+/home/kais/HushApp/app/src/main/res/layout/activity_login.xml:7: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/activity_main.xml:7: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/bottom_sheet_session.xml:7: Warning: Possible overdraw: Root element paints background @color/surface1 with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/surface1"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/bottom_sheet_sound_picker.xml:6: Warning: Possible overdraw: Root element paints background @color/surface1 with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/surface1"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_history.xml:8: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_onboarding.xml:6: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:8: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_session_summary.xml:8: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_sound_detail.xml:6: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_sounds.xml:6: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_timer.xml:8: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/item_achievement.xml:8: Warning: Possible overdraw: Root element paints background ?attr/selectableItemBackgroundBorderless with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="?attr/selectableItemBackgroundBorderless"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/view_sounds_skeleton.xml:6: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/Theme.Hush) [Overdraw]
+    android:background="@color/bg"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/home/kais/HushApp/app/src/main/res/drawable/bg_strict_badge.xml:2: Warning: The resource R.drawable.bg_strict_badge appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+/home/kais/HushApp/app/src/main/res/menu/bottom_nav.xml:2: Warning: The resource R.menu.bottom_nav appears to be unused [UnusedResources]
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/kais/HushApp/app/src/main/res/color/bottom_nav_item.xml:2: Warning: The resource R.color.bottom_nav_item appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/kais/HushApp/app/src/main/res/values/colors.xml:18: Warning: The resource R.color.alertDim appears to be unused [UnusedResources]
+    <color name="alertDim">#26E57A68</color>
+           ~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/colors.xml:20: Warning: The resource R.color.scrim appears to be unused [UnusedResources]
+    <color name="scrim">#B3000000</color>
+           ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/colors.xml:22: Warning: The resource R.color.bottomBar appears to be unused [UnusedResources]
+    <color name="bottomBar">#F2141416</color>
+           ~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/colors.xml:28: Warning: The resource R.color.black appears to be unused [UnusedResources]
+    <color name="black">#FF000000</color>
+           ~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/dimens.xml:15: Warning: The resource R.dimen.radius_16 appears to be unused [UnusedResources]
+    <dimen name="radius_16">16dp</dimen>
+           ~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/dimens.xml:16: Warning: The resource R.dimen.radius_24 appears to be unused [UnusedResources]
+    <dimen name="radius_24">24dp</dimen>
+           ~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/dimens.xml:17: Warning: The resource R.dimen.radius_32 appears to be unused [UnusedResources]
+    <dimen name="radius_32">32dp</dimen>
+           ~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/dimens.xml:19: Warning: The resource R.dimen.bottom_nav_height appears to be unused [UnusedResources]
+    <dimen name="bottom_nav_height">64dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/dimens.xml:21: Warning: The resource R.dimen.ring_size appears to be unused [UnusedResources]
+    <dimen name="ring_size">300dp</dimen>
+           ~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/dimens.xml:22: Warning: The resource R.dimen.ring_stroke appears to be unused [UnusedResources]
+    <dimen name="ring_stroke">10dp</dimen>
+           ~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/dimens.xml:23: Warning: The resource R.dimen.timer_digits appears to be unused [UnusedResources]
+    <dimen name="timer_digits">96sp</dimen>
+           ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/dimens.xml:25: Warning: The resource R.dimen.waveform_height appears to be unused [UnusedResources]
+    <dimen name="waveform_height">64dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/drawable/ic_close.xml:2: Warning: The resource R.drawable.ic_close appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/home/kais/HushApp/app/src/main/res/drawable/ic_glow.xml:2: Warning: The resource R.drawable.ic_glow appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/home/kais/HushApp/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml:2: Warning: The resource R.mipmap.ic_launcher_round appears to be unused [UnusedResources]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/kais/HushApp/app/src/main/res/drawable/ic_more.xml:2: Warning: The resource R.drawable.ic_more appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/home/kais/HushApp/app/src/main/res/drawable/ic_plus.xml:2: Warning: The resource R.drawable.ic_plus appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/home/kais/HushApp/app/src/main/res/drawable/ic_settings.xml:2: Warning: The resource R.drawable.ic_settings appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/home/kais/HushApp/app/src/main/res/raw/seed_cafe.wav: Warning: The resource R.raw.seed_cafe appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_campfire.wav: Warning: The resource R.raw.seed_campfire appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_forest.wav: Warning: The resource R.raw.seed_forest appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_library.wav: Warning: The resource R.raw.seed_library appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_monastery.wav: Warning: The resource R.raw.seed_monastery appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_noise.wav: Warning: The resource R.raw.seed_noise appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_ocean.wav: Warning: The resource R.raw.seed_ocean appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_rain.wav: Warning: The resource R.raw.seed_rain appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_subway.wav: Warning: The resource R.raw.seed_subway appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_thunder.wav: Warning: The resource R.raw.seed_thunder appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_train.wav: Warning: The resource R.raw.seed_train appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/raw/seed_wind.wav: Warning: The resource R.raw.seed_wind appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/values/strings.xml:12: Warning: The resource R.string.action_start appears to be unused [UnusedResources]
+    <string name="action_start">Start</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:17: Warning: The resource R.string.action_edit appears to be unused [UnusedResources]
+    <string name="action_edit">Edit</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:18: Warning: The resource R.string.action_close appears to be unused [UnusedResources]
+    <string name="action_close">Close</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:19: Warning: The resource R.string.action_back appears to be unused [UnusedResources]
+    <string name="action_back">Back</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:20: Warning: The resource R.string.action_retry appears to be unused [UnusedResources]
+    <string name="action_retry">Try again</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:21: Warning: The resource R.string.action_done appears to be unused [UnusedResources]
+    <string name="action_done">Done</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:25: Warning: The resource R.string.action_end_session appears to be unused [UnusedResources]
+    <string name="action_end_session">End session</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:29: Warning: The resource R.string.action_settings appears to be unused [UnusedResources]
+    <string name="action_settings">Settings</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:34: Warning: The resource R.string.timer_focus_label appears to be unused [UnusedResources]
+    <string name="timer_focus_label">Focus</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:35: Warning: The resource R.string.timer_duration_caption appears to be unused [UnusedResources]
+    <string name="timer_duration_caption">minutes</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:46: Warning: The resource R.string.timer_token_sub appears to be unused [UnusedResources]
+    <string name="timer_token_sub">Flip back when you\'re ready.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:49: Warning: The resource R.string.timer_remaining appears to be unused [UnusedResources]
+    <string name="timer_remaining">%1$s remaining</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:50: Warning: The resource R.string.timer_planned appears to be unused [UnusedResources]
+    <string name="timer_planned">%1$d min</string>
+            ~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:56: Warning: The resource R.string.timer_sound_pick appears to be unused [UnusedResources]
+    <string name="timer_sound_pick">Soundscape</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:57: Warning: The resource R.string.timer_presets appears to be unused [UnusedResources]
+    <string name="timer_presets">Duration</string>
+            ~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:58: Warning: The resource R.string.timer_custom appears to be unused [UnusedResources]
+    <string name="timer_custom">Custom</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:63: Warning: The resource R.string.timer_waiting_dark appears to be unused [UnusedResources]
+    <string name="timer_waiting_dark">Waiting for face-down</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:64: Warning: The resource R.string.timer_grace_action appears to be unused [UnusedResources]
+    <string name="timer_grace_action">Use a token</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:68: Warning: The resource R.string.timer_session_started appears to be unused [UnusedResources]
+    <string name="timer_session_started">Focus block started</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:69: Warning: The resource R.string.timer_session_ended appears to be unused [UnusedResources]
+    <string name="timer_session_ended">Session ended</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:71: Warning: The resource R.string.timer_no_sound appears to be unused [UnusedResources]
+    <string name="timer_no_sound">No sound</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:72: Warning: The resource R.string.timer_strict_on appears to be unused [UnusedResources]
+    <string name="timer_strict_on">Strict</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:82: Warning: The resource R.string.sounds_last_updated appears to be unused [UnusedResources]
+    <string name="sounds_last_updated">Last updated %1$s</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:84: Warning: The resource R.string.sounds_syncing appears to be unused [UnusedResources]
+    <string name="sounds_syncing">Refreshing soundscapes…</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:87: Warning: The resource R.string.sounds_locked_message appears to be unused [UnusedResources]
+    <string name="sounds_locked_message">This soundscape opens at level %1$d. You can preview it now.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:93: Warning: The resource R.string.sounds_play_preview appears to be unused [UnusedResources]
+    <string name="sounds_play_preview">Play preview</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:94: Warning: The resource R.string.sounds_pause_preview appears to be unused [UnusedResources]
+    <string name="sounds_pause_preview">Pause preview</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:112: Warning: The resource R.string.detail_preview_failed appears to be unused [UnusedResources]
+    <string name="detail_preview_failed">Couldn\'t play that preview.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:126: Warning: The resource R.string.summary_share_card appears to be unused [UnusedResources]
+    <string name="summary_share_card">Share card</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:127: Warning: The resource R.string.summary_done appears to be unused [UnusedResources]
+    <string name="summary_done">Done</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:128: Warning: The resource R.string.summary_focused_minutes appears to be unused [UnusedResources]
+    <string name="summary_focused_minutes">%d min focused</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:130: Warning: The resource R.string.summary_share_ready appears to be unused [UnusedResources]
+    <string name="summary_share_ready">Card ready to share</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:132: Warning: The resource R.string.summary_strikes_label appears to be unused [UnusedResources]
+    <string name="summary_strikes_label">%d strikes</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:133: Warning: The resource R.string.summary_perfect appears to be unused [UnusedResources]
+    <string name="summary_perfect">A perfect block.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:139: Warning: The resource R.string.history_week_caption appears to be unused [UnusedResources]
+    <string name="history_week_caption">%1$d sessions · %2$s focused</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:157: Warning: The resource R.string.history_avg_score appears to be unused [UnusedResources]
+    <string name="history_avg_score">Avg score</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:158: Warning: The resource R.string.history_min_short appears to be unused [UnusedResources]
+    <string name="history_min_short">%d min</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:159: Warning: The resource R.string.history_days_short appears to be unused [UnusedResources]
+    <string name="history_days_short">%d days</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:248: Warning: The resource R.string.onboarding_demo_hint appears to be unused [UnusedResources]
+    <string name="onboarding_demo_hint">A small live demo, no commitment.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:267: Warning: The resource R.string.login_back appears to be unused [UnusedResources]
+    <string name="login_back">Back to Hush</string>
+            ~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:280: Warning: The resource R.string.notif_foreground_title appears to be unused [UnusedResources]
+    <string name="notif_foreground_title">%1$s</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:301: Warning: The resource R.string.notif_token_used_title appears to be unused [UnusedResources]
+    <string name="notif_token_used_title">Token used</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:302: Warning: The resource R.string.notif_token_used_text appears to be unused [UnusedResources]
+    <string name="notif_token_used_text">No strike. Flip back when you\'re ready.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:305: Warning: The resource R.string.notif_empty appears to be unused [UnusedResources]
+    <string name="notif_empty">Hush</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:323: Warning: The resource R.string.share_text_score appears to be unused [UnusedResources]
+    <string name="share_text_score">I focused for %1$s with Hush. Score %2$d.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:324: Warning: The resource R.string.share_card_title appears to be unused [UnusedResources]
+    <string name="share_card_title">Hush</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:325: Warning: The resource R.string.share_card_week appears to be unused [UnusedResources]
+    <string name="share_card_week">This week</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:326: Warning: The resource R.string.share_card_focused appears to be unused [UnusedResources]
+    <string name="share_card_focused">focused</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:327: Warning: The resource R.string.share_card_streak appears to be unused [UnusedResources]
+    <string name="share_card_streak">day streak</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:337: Warning: The resource R.string.offline_pill appears to be unused [UnusedResources]
+    <string name="offline_pill">Offline</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:338: Warning: The resource R.string.sync_error appears to be unused [UnusedResources]
+    <string name="sync_error">Couldn\'t reach the sound library.</string>
+            ~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:339: Warning: The resource R.string.sync_done appears to be unused [UnusedResources]
+    <string name="sync_done">Soundscapes refreshed.</string>
+            ~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:341: Warning: The resource R.string.error_no_network appears to be unused [UnusedResources]
+    <string name="error_no_network">You\'re offline. Cached content is still here.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:352: Warning: The resource R.string.a11y_favourite appears to be unused [UnusedResources]
+    <string name="a11y_favourite">Favourite</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:353: Warning: The resource R.string.a11y_share appears to be unused [UnusedResources]
+    <string name="a11y_share">Share</string>
+            ~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:355: Warning: The resource R.string.a11y_achievement_unlocked appears to be unused [UnusedResources]
+    <string name="a11y_achievement_unlocked">Achievement unlocked: %1$s</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings.xml:357: Warning: The resource R.string.a11y_token appears to be unused [UnusedResources]
+    <string name="a11y_token">Emergency token, %1$d remaining</string>
+            ~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings_profile.xml:3: Warning: The resource R.string.profile_screen_ring_level appears to be unused [UnusedResources]
+    <string name="profile_screen_ring_level">Lv %1$d</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings_summary.xml:10: Warning: The resource R.string.summary_timeline_empty appears to be unused [UnusedResources]
+    <string name="summary_timeline_empty">no pickups</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings_summary.xml:11: Warning: The resource R.string.summary_xp_progress appears to be unused [UnusedResources]
+    <string name="summary_xp_progress">Level %1$d</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings_summary.xml:14: Warning: The resource R.string.summary_share_text appears to be unused [UnusedResources]
+    <string name="summary_share_text">Share text instead</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings_summary.xml:15: Warning: The resource R.string.summary_focused_value appears to be unused [UnusedResources]
+    <string name="summary_focused_value">%1$d min</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/strings_timer.xml:20: Warning: The resource R.string.timer_custom_chip appears to be unused [UnusedResources]
+    <string name="timer_custom_chip">Custom</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/styles.xml:103: Warning: The resource R.style.TextAppearance_Hush_DigitsSmall appears to be unused [UnusedResources]
+    <style name="TextAppearance.Hush.DigitsSmall" parent="TextAppearance.Hush.Digits">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/styles.xml:119: Warning: The resource R.style.TextAppearance_Hush_Tab appears to be unused [UnusedResources]
+    <style name="TextAppearance.Hush.Tab" parent="TextAppearance.Material3.LabelSmall">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/styles.xml:126: Warning: The resource R.style.Widget_Hush_BottomNav appears to be unused [UnusedResources]
+    <style name="Widget.Hush.BottomNav" parent="Widget.Material3.BottomNavigationView">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/styles.xml:136: Warning: The resource R.style.Widget_Hush_BottomNav_Indicator appears to be unused [UnusedResources]
+    <style name="Widget.Hush.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/values/styles.xml:140: Warning: The resource R.style.Widget_Hush_Switch appears to be unused [UnusedResources]
+    <style name="Widget.Hush.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/color/switch_thumb.xml:2: Warning: The resource R.color.switch_thumb appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/kais/HushApp/app/src/main/res/color/switch_track.xml:2: Warning: The resource R.color.switch_track appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/kais/HushApp/app/src/main/res/values/themes.xml:75: Warning: The resource R.style.Theme_Hush_Login appears to be unused [UnusedResources]
+    <style name="Theme.Hush.Login" parent="Theme.Hush">
+           ~~~~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_cafe.png: Warning: The resource R.drawable.wave_cafe appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_campfire.png: Warning: The resource R.drawable.wave_campfire appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_cloister.png: Warning: The resource R.drawable.wave_cloister appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_dawn.png: Warning: The resource R.drawable.wave_dawn appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_distant_storm.png: Warning: The resource R.drawable.wave_distant_storm appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_forest.png: Warning: The resource R.drawable.wave_forest appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_glacier.png: Warning: The resource R.drawable.wave_glacier appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_harbor.png: Warning: The resource R.drawable.wave_harbor appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_leaves.png: Warning: The resource R.drawable.wave_leaves appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_library.png: Warning: The resource R.drawable.wave_library appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_monastery.png: Warning: The resource R.drawable.wave_monastery appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_noise.png: Warning: The resource R.drawable.wave_noise appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_ocean.png: Warning: The resource R.drawable.wave_ocean appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_pine.png: Warning: The resource R.drawable.wave_pine appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_platform.png: Warning: The resource R.drawable.wave_platform appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_rain.png: Warning: The resource R.drawable.wave_rain appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_reading.png: Warning: The resource R.drawable.wave_reading appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_rush.png: Warning: The resource R.drawable.wave_rush appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_static.png: Warning: The resource R.drawable.wave_static appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_stream.png: Warning: The resource R.drawable.wave_stream appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_subway.png: Warning: The resource R.drawable.wave_subway appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_thunder.png: Warning: The resource R.drawable.wave_thunder appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_train.png: Warning: The resource R.drawable.wave_train appears to be unused [UnusedResources]
+/home/kais/HushApp/app/src/main/res/drawable-nodpi/wave_wind.png: Warning: The resource R.drawable.wave_wind appears to be unused [UnusedResources]
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/home/kais/HushApp/app/src/main/res/layout/activity_login.xml:9: Warning: This ScrollView layout or its FrameLayout parent is possibly unnecessary; transfer the background attribute to the other view [UselessParent]
+    <ScrollView
+     ~~~~~~~~~~
+
+   Explanation for issues of type "UselessParent":
+   A layout with children that has no siblings, is not a scrollview or a root
+   layout, and does not have a background, can be removed and have its
+   children moved directly into the parent for a flatter and more efficient
+   layout hierarchy.
+
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:636: Warning: fragment_profile.xml has more than 80 views, bad for performance [TooManyViews]
+                <LinearLayout
+                 ~~~~~~~~~~~~
+
+   Explanation for issues of type "TooManyViews":
+   Using too many views in a single layout is bad for performance. Consider
+   using compound drawables or other tricks for reducing the number of views
+   in this layout.
+
+   The maximum view count defaults to 80 but can be configured with the
+   environment variable ANDROID_LINT_MAX_VIEW_COUNT.
+
+/home/kais/HushApp/app/src/main/res/layout/bottom_sheet_session.xml:180: Warning: Missing autofillHints attribute [Autofill]
+            <EditText
+             ~~~~~~~~
+
+   Explanation for issues of type "Autofill":
+   Specify an autofillHints attribute when targeting SDK version 26 or higher
+   or explicitly specify that the view is not important for autofill. Your app
+   can help an autofill service classify the data correctly by providing the
+   meaning of each view that could be autofillable, such as views representing
+   usernames, passwords, credit card fields, email addresses, etc.
+
+   The hints can have any value, but it is recommended to use predefined
+   values like 'username' for a username or 'creditCardNumber' for a credit
+   card number. For a list of all predefined autofill hint constants, see the
+   AUTOFILL_HINT_ constants in the View reference at
+   https://developer.android.com/reference/android/view/View.html.
+
+   You can mark a view unimportant for autofill by specifying an
+   importantForAutofill attribute on that view or a parent view. See
+   https://developer.android.com/reference/android/view/View.html#setImportant
+   ForAutofill(int).
+
+   https://developer.android.com/guide/topics/text/autofill.html
+
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/design/Springs.kt:41: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+        view.setOnTouchListener { v, event ->
+                                ^
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/design/SquircleButton.kt:78: Warning: Custom view SquircleButton overrides onTouchEvent but not performClick [ClickableViewAccessibility]
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+                 ~~~~~~~~~~~~
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+/home/kais/HushApp/app/src/main/res/layout/fragment_sound_detail.xml:70: Warning: Missing contentDescription attribute on image [ContentDescription]
+                <ImageView
+                 ~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/item_sound.xml:26: Warning: Missing contentDescription attribute on image [ContentDescription]
+        <ImageView
+         ~~~~~~~~~
+
+   Explanation for issues of type "ContentDescription":
+   Non-textual widgets like ImageViews and ImageButtons should use the
+   contentDescription attribute to specify a textual description of the widget
+   such that screen readers and other accessibility tools can adequately
+   describe the user interface.
+
+   Note that elements in application screens that are purely decorative and do
+   not provide any content or enable a user action should not have
+   accessibility content descriptions. In this case, set their descriptions to
+   @null. If your app's minSdkVersion is 16 or higher, you can instead set
+   these graphical elements' android:importantForAccessibility attributes to
+   no.
+
+   Note that for text fields, you should not set both the hint and the
+   contentDescription attributes since the hint will never be shown. Just set
+   the hint.
+
+   https://developer.android.com/guide/topics/ui/accessibility/apps#special-cases
+
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/history/HistoryFragment.kt:44: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        binding.emptyText.text = getString(R.string.history_empty_title) +
+                                 ^
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/history/HistoryFragment.kt:44: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        binding.emptyText.text = getString(R.string.history_empty_title) +
+                                 ^
+/home/kais/HushApp/app/src/main/java/com/hush/focus/ui/summary/SessionSummaryFragment.kt:128: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+                binding.scoreValue.text = (it.animatedValue as Int).toString()
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/home/kais/HushApp/app/src/main/res/layout/fragment_history.xml:240: Warning: When you define paddingEnd you should probably also define paddingStart for right-to-left symmetry [RtlSymmetry]
+            android:paddingEnd="@dimen/space_24"
+            ~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RtlSymmetry":
+   If you specify padding or margin on the left side of a layout, you should
+   probably also specify padding on the right side (and vice versa) for
+   right-to-left layout symmetry.
+
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:282: Warning: Consider replacing android:paddingLeft with android:paddingStart="@dimen/space_16" to better support right-to-left layouts [RtlHardcoded]
+                    android:paddingLeft="@dimen/space_16"
+                    ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:284: Warning: Consider replacing android:paddingRight with android:paddingEnd="@dimen/space_12" to better support right-to-left layouts [RtlHardcoded]
+                    android:paddingRight="@dimen/space_12"
+                    ~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:365: Warning: Consider replacing android:paddingLeft with android:paddingStart="@dimen/space_16" to better support right-to-left layouts [RtlHardcoded]
+                    android:paddingLeft="@dimen/space_16"
+                    ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:367: Warning: Consider replacing android:paddingRight with android:paddingEnd="@dimen/space_12" to better support right-to-left layouts [RtlHardcoded]
+                    android:paddingRight="@dimen/space_12"
+                    ~~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:448: Warning: Consider replacing android:paddingLeft with android:paddingStart="@dimen/space_16" to better support right-to-left layouts [RtlHardcoded]
+                    android:paddingLeft="@dimen/space_16"
+                    ~~~~~~~~~~~~~~~~~~~
+/home/kais/HushApp/app/src/main/res/layout/fragment_profile.xml:450: Warning: Consider replacing android:paddingRight with android:paddingEnd="@dimen/space_12" to better support right-to-left layouts [RtlHardcoded]
+                    android:paddingRight="@dimen/space_12"
+                    ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RtlHardcoded":
+   Using Gravity#LEFT and Gravity#RIGHT can lead to problems when a layout is
+   rendered in locales where text flows from right to left. Use Gravity#START
+   and Gravity#END instead. Similarly, in XML gravity and layout_gravity
+   attributes, use start rather than left.
+
+   For XML attributes such as paddingLeft and layout_marginLeft, use
+   paddingStart and layout_marginStart. NOTE: If your minSdkVersion is less
+   than 17, you should add both the older left/right attributes as well as the
+   new start/end attributes. On older platforms, where RTL is not supported
+   and the start/end attributes are unknown and therefore ignored, you need
+   the older left/right attributes. There is a separate lint check which
+   catches that type of error.
+
+   (Note: For Gravity#LEFT and Gravity#START, you can use these constants even
+   when targeting older platforms, because the start bitmask is a superset of
+   the left bitmask. Therefore, you can use gravity="start" rather than
+   gravity="left|start".)
+
+0 errors, 277 warnings

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hush.focus.domain.SessionEngineTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-07T13:43:06" hostname="Thinkpad" time="0.004">
+  <properties/>
+  <testcase name="invalidOutOfOrderCallsAreIgnored" classname="com.hush.focus.domain.SessionEngineTest" time="0.002"/>
+  <testcase name="strictModeDoublesPenaltyEachStrike" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="abortStopsSessionWithPartialMetrics" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="pauseFreezesTimerAndExcludesPausedTimeFromAway" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="completionProducesFinalMetrics" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="remainingDecreasesOnlyWhileRunning" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="startEntersArmingAndFaceDownStartsRunning" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="callFreezeExtendsGraceDeadline" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="graceExpiryAppliesStrikeAndPenalty" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="callFreezeAlsoExtendsTokenDeadline" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="tokenCancelsPendingStrikeAndExcludesTime" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <testcase name="injectedPenaltyFunctionIsUsed" classname="com.hush.focus.domain.SessionEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

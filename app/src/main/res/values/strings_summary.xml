@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="summary_score_caption">score</string>
+    <string name="summary_empty_title">That session has gone.</string>
+    <string name="summary_empty_body">It may have been removed from your history.</string>
+    <string name="summary_note_label">A note for later</string>
+    <string name="summary_sound_with">with %1$s</string>
+    <string name="summary_strike_dot">Strike at %1$s</string>
+    <string name="summary_return_dot">Returned after %1$s</string>
+    <string name="summary_timeline_empty">no pickups</string>
+    <string name="summary_xp_progress">Level %1$d</string>
+    <string name="summary_share_action">Share card</string>
+    <string name="summary_back_to_timer">Done</string>
+    <string name="summary_share_text">Share text instead</string>
+    <string name="summary_focused_value">%1$d min</string>
+</resources>

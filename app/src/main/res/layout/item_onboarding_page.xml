@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_4"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="@dimen/space_8">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:layout_marginTop="@dimen/space_12">
+
+            <ImageView
+                android:layout_width="280dp"
+                android:layout_height="280dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/bg_timer_glow" />
+
+            <ImageView
+                android:id="@+id/onboarding_illustration_image"
+                android:layout_width="156dp"
+                android:layout_height="156dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_onb_flip" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/onboarding_eyebrow"
+            style="@style/TextAppearance.Hush.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:letterSpacing="0.24"
+            android:textColor="@color/accent" />
+
+        <TextView
+            android:id="@+id/onboarding_title"
+            style="@style/TextAppearance.Hush.LargeTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:gravity="center"
+            android:maxLines="2" />
+
+        <TextView
+            android:id="@+id/onboarding_body"
+            style="@style/TextAppearance.Hush.Callout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_10"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.3"
+            android:paddingHorizontal="@dimen/space_12" />
+
+        <LinearLayout
+            android:id="@+id/onboarding_demo_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_20"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/space_8"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/ic_onb_dot"
+                android:backgroundTint="@color/accent" />
+
+            <TextView
+                android:id="@+id/onboarding_demo_text"
+                style="@style/TextAppearance.Hush.Callout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_10"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/onboarding_demo_waiting"
+                android:textColor="@color/textPrimary" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

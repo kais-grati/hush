@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hush.focus.domain.FaceDownDetectorTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-07T13:43:06" hostname="Thinkpad" time="0.007">
+  <properties/>
+  <testcase name="tableBumpDoesNotEnterFaceDown" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.005"/>
+  <testcase name="proximityShortensRequiredHoldToSixHundredMillis" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.0"/>
+  <testcase name="jitterDoesNotCauseFalseTransitions" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.0"/>
+  <testcase name="proximityFromStartNeedsOnlySixHundredMillis" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.0"/>
+  <testcase name="conditionBreakResetsEnterCandidate" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.001"/>
+  <testcase name="liftAfterFaceDownExitsAfterThreeHundredMillis" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.0"/>
+  <testcase name="steadyFaceDownEntersAfterOneSecond" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.0"/>
+  <testcase name="resetClearsState" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.0"/>
+  <testcase name="shortLiftDoesNotExit" classname="com.hush.focus.domain.FaceDownDetectorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
