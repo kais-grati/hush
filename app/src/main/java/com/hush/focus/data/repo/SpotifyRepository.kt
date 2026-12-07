@@ -220,8 +220,7 @@ class SpotifyRepository(
             .map {
                 SpotifyPlaylist(
                     uri = it.uri,
-                    name = it.name.ifBlank { "Untitled playlist" },
-                    trackCount = it.tracks?.total ?: 0
+                    name = it.name.ifBlank { "Untitled playlist" }
                 )
             }
         _state.update { it.copy(playlists = playlists) }

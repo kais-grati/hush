@@ -21,10 +21,12 @@ import androidx.navigation.fragment.FragmentNavigator
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
+import com.hush.focus.HushApplication
 import com.hush.focus.R
 import com.hush.focus.data.local.Sound
 import com.hush.focus.databinding.FragmentSoundsBinding
 import com.hush.focus.ui.design.Dimensions
+import com.hush.focus.ui.design.SpotifySheet
 import com.hush.focus.ui.design.SquircleTextView
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
@@ -59,6 +61,7 @@ class SoundsFragment : Fragment() {
         setupChips()
         setupList()
         setupRefresh()
+        setupSpotifyBanner()
         observeState()
     }
 
@@ -77,6 +80,25 @@ class SoundsFragment : Fragment() {
     private fun setupList() {
         binding.soundsList.layoutManager = LinearLayoutManager(requireContext())
         binding.soundsList.adapter = adapter
+    }
+
+    private fun setupSpotifyBanner() {
+        binding.spotifyBanner.setOnClickListener {
+            SpotifySheet.show(requireActivity(), viewModel.uiState.value.playerLevel)
+        }
+        val container = (requireActivity().application as HushApplication).container
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                container.spotifyRepository.state.collect { state ->
+                    val active = state.connected && state.enabled && state.selectedUri != null
+                    binding.spotifyBanner.isVisible = active
+                    if (active) {
+                        binding.spotifyBannerPlaylist.text =
+                            state.selectedName ?: getString(R.string.spotify_label)
+                    }
+                }
+            }
+        }
     }
 
     private fun setupRefresh() {

@@ -59,6 +59,7 @@ object SpotifySheet {
         }
 
         private val unlocked = level >= SpotifyRepository.UNLOCK_LEVEL
+        private var lastState: SpotifyState? = null
 
         init {
             val root = FrameLayout(activity)
@@ -104,11 +105,9 @@ object SpotifySheet {
                 addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
                 setGravity(Gravity.BOTTOM)
             }
-            dialog.setOnShowListener {
-                dialog.window?.setLayout(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                )
+            dialog.window?.apply {
+                setWindowAnimations(R.style.Animation_Hush_Sheet)
+                setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             }
             dialog.setOnDismissListener { scope.cancel() }
         }
@@ -131,6 +130,8 @@ object SpotifySheet {
         }
 
         private fun render(state: SpotifyState) {
+            if (state == lastState && content.childCount > 0) return
+            lastState = state
             content.removeAllViews()
             addTitle()
             if (!state.configured) {
@@ -335,26 +336,14 @@ object SpotifySheet {
                 setPadding(dp(20f), dp(8f), dp(20f), dp(8f))
                 minimumHeight = dp(52f)
             }
-            val titles = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
-            titles.addView(TextView(activity).apply {
+            row.addView(TextView(activity).apply {
                 text = playlist.name
                 typeface = font(R.font.inter_medium)
                 textSize = 15f
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 setTextColor(color(if (selected) R.color.accent else R.color.textPrimary))
-            })
-            titles.addView(TextView(activity).apply {
-                text = activity.resources.getQuantityString(
-                    R.plurals.spotify_track_count,
-                    playlist.trackCount,
-                    playlist.trackCount
-                )
-                typeface = font(R.font.inter_regular)
-                textSize = 12f
-                setTextColor(color(R.color.textSecondary))
-            })
-            row.addView(titles, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             if (selected) {
                 row.addView(ImageView(activity).apply {
                     setImageResource(R.drawable.ic_check)

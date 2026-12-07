@@ -160,10 +160,12 @@ class TimerFragment : Fragment() {
         }
         binding.topLevel.text = getString(R.string.timer_level_short, ui.level)
         binding.strictBadgeTop.isVisible = ui.strict
+        binding.spotifyPill.isVisible = ui.spotifyActive
         if (ui.spotifyActive) {
             binding.soundName.text = getString(R.string.spotify_label)
-            binding.soundSub.text =
-                ui.spotifyPlaylistName ?: getString(R.string.timer_spotify_sub)
+            binding.soundSub.text = ui.spotifyPlaylistName
+                ?.let { getString(R.string.timer_spotify_playlist, it) }
+                ?: getString(R.string.timer_spotify_sub)
         } else {
             binding.soundName.text =
                 ui.selectedSound?.name ?: getString(R.string.timer_sound_none)
@@ -195,13 +197,18 @@ class TimerFragment : Fragment() {
         binding.soundButton.show()
         binding.soundButton.isClickable = true
         binding.actionButton.show()
-        binding.actionButton.text = getString(R.string.timer_start)
+        binding.actionButton.text = getString(
+            if (ui.spotifyActive) R.string.timer_start_spotify else R.string.timer_start
+        )
         binding.actionButton.isEnabled = true
         binding.modeCaption.show()
-        binding.modeCaption.text = getString(
-            if (ui.strict) R.string.timer_mode_strict else R.string.timer_mode_gentle,
-            ui.graceSec
-        )
+        binding.modeCaption.text = when {
+            ui.spotifyActive && ui.strict ->
+                getString(R.string.timer_mode_spotify_strict, ui.graceSec)
+            ui.spotifyActive -> getString(R.string.timer_mode_spotify, ui.graceSec)
+            ui.strict -> getString(R.string.timer_mode_strict, ui.graceSec)
+            else -> getString(R.string.timer_mode_gentle, ui.graceSec)
+        }
         binding.tokenButton.hide()
         binding.sessionActions.hide()
         binding.pauseButton.hide()

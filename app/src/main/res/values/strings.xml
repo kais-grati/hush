@@ -361,6 +361,14 @@
     <string name="notif_spotify_text">Open the Spotify app once, then start the session again.</string>
 
     <!-- Spotify -->
+    <string name="spotify_pill">SPOTIFY</string>
+    <string name="timer_start_spotify">Start with Spotify</string>
+    <string name="timer_mode_spotify">Spotify source · %1$d s grace</string>
+    <string name="timer_mode_spotify_strict">Spotify source · %1$d s grace · strict</string>
+    <string name="timer_spotify_playlist">%1$s · session source</string>
+    <string name="sounds_spotify_label">SPOTIFY SOURCE</string>
+    <string name="sounds_spotify_manage">Manage</string>
+
     <string name="profile_setting_spotify">Spotify</string>
     <string name="spotify_value_locked">Level %1$d</string>
     <string name="spotify_value_connected">Connected</string>
@@ -386,8 +394,4 @@
     <string name="spotify_app_missing">Spotify is not installed.</string>
     <string name="timer_spotify_sub">Your playlist · Spotify</string>
     <string name="timer_running_spotify">%1$s, playing in Spotify</string>
-    <plurals name="spotify_track_count">
-        <item quantity="one">%d track</item>
-        <item quantity="other">%d tracks</item>
-    </plurals>
 </resources>

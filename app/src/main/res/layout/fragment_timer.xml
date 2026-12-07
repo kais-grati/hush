@@ -226,6 +226,23 @@
                     tools:text="Nature · 3 min" />
             </LinearLayout>
 
+            <com.hush.focus.ui.design.SquircleTextView
+                android:id="@+id/spotify_pill"
+                style="@style/TextAppearance.Hush.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_8"
+                android:letterSpacing="0.12"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="@string/spotify_pill"
+                android:textColor="@color/accent"
+                android:visibility="gone"
+                app:squircleFillColor="@color/surface2"
+                app:squircleRadius="8dp"
+                app:squircleStrokeWidth="0dp"
+                tools:visibility="visible" />
+
             <ImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg">
@@ -70,6 +71,70 @@
             app:squircleStrokeWidth="0dp" />
     </LinearLayout>
 
+    <com.hush.focus.ui.design.SquircleFrameLayout
+        android:id="@+id/spotifyBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/space_12"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/metaRow"
+        app:squircleFillColor="@color/surface1"
+        app:squircleRadius="18dp"
+        app:squircleStrokeColor="@color/hairline"
+        app:squircleStrokeWidth="1dp"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/spotifyBannerLabel"
+                    style="@style/TextAppearance.Hush.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.12"
+                    android:text="@string/sounds_spotify_label"
+                    android:textColor="@color/accent" />
+
+                <TextView
+                    android:id="@+id/spotifyBannerPlaylist"
+                    style="@style/TextAppearance.Hush.Headline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="Deep Focus" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/spotifyBannerManage"
+                style="@style/TextAppearance.Hush.Footnote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12"
+                android:text="@string/sounds_spotify_manage"
+                android:textColor="@color/accent" />
+        </LinearLayout>
+    </com.hush.focus.ui.design.SquircleFrameLayout>
+
     <HorizontalScrollView
         android:id="@+id/chipsScroll"
         android:layout_width="0dp"
@@ -80,7 +145,7 @@
         android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/metaRow">
+        app:layout_constraintTop_toBottomOf="@id/spotifyBanner">
 
         <LinearLayout
             android:id="@+id/chipsContainer"

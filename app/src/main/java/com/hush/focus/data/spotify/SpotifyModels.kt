@@ -4,8 +4,7 @@ import kotlinx.serialization.Serializable
 
 data class SpotifyPlaylist(
     val uri: String,
-    val name: String,
-    val trackCount: Int
+    val name: String
 )
 
 data class SpotifyState(
@@ -48,12 +47,8 @@ data class SpotifyPlaylistsResponse(
 @Serializable
 data class SpotifyPlaylistDto(
     val uri: String = "",
-    val name: String = "",
-    val tracks: SpotifyTracks? = null
+    val name: String = ""
 )
-
-@Serializable
-data class SpotifyTracks(val total: Int = 0)
 
 @Serializable
 data class SpotifyDevicesResponse(
