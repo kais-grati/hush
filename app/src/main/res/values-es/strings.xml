@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">Hush</string>
 
-    <!-- Navegación -->
+    
     <string name="nav_timer">Temporizador</string>
     <string name="nav_sounds">Sonidos</string>
     <string name="nav_history">Historial</string>
     <string name="nav_profile">Perfil</string>
 
-    <!-- Acciones comunes -->
+    
     <string name="action_start">Empezar</string>
     <string name="action_share">Compartir</string>
     <string name="action_save">Guardar</string>
@@ -30,7 +30,7 @@
     <string name="action_not_now">Ahora no</string>
     <string name="action_ok">Vale</string>
 
-    <!-- Temporizador -->
+    
     <string name="timer_focus_label">Concentración</string>
     <string name="timer_duration_caption">minutos</string>
     <string name="timer_start">Empezar enfoque</string>
@@ -71,7 +71,7 @@
     <string name="timer_no_sound">Sin sonido</string>
     <string name="timer_strict_on">Estricto</string>
 
-    <!-- Sonidos -->
+    
     <string name="sounds_title">Sonidos</string>
     <string name="sounds_subtitle">Pensados para concentrarte a fondo</string>
     <string name="sounds_filter_all">Todos</string>
@@ -95,7 +95,7 @@
     <string name="sounds_tag_separator">%1$s · %2$s</string>
     <string name="sounds_minutes">%d min</string>
 
-    <!-- Detalle del sonido -->
+    
     <string name="detail_by">de %1$s</string>
     <string name="detail_license">Licencia: %1$s</string>
     <string name="detail_description">Sobre este sonido</string>
@@ -113,7 +113,7 @@
     <string name="detail_score_badge">%d</string>
     <string name="detail_minutes_short">%d min</string>
 
-    <!-- Resumen -->
+    
     <string name="summary_title">Bloque de concentración</string>
     <string name="summary_held">Has mantenido la concentración durante %1$s.</string>
     <string name="summary_score">Puntuación</string>
@@ -132,7 +132,7 @@
     <string name="summary_strikes_label">%d strikes</string>
     <string name="summary_perfect">Un bloque perfecto.</string>
 
-    <!-- Historial -->
+    
     <string name="history_title">Historial</string>
     <string name="history_week">Esta semana</string>
     <string name="history_week_minutes">%1$d min</string>
@@ -159,7 +159,7 @@
     <string name="history_days_short">%d días</string>
     <string name="history_score">%d</string>
 
-    <!-- Perfil -->
+    
     <string name="profile_title">Perfil</string>
     <string name="profile_level">Nivel %1$d</string>
     <string name="profile_xp_progress">%1$d / %2$d XP</string>
@@ -201,7 +201,7 @@
     <string name="profile_freezes_value">%1$d de 2</string>
     <string name="profile_tokens_value">%1$d</string>
 
-    <!-- Logros -->
+    
     <string name="achievement_first_flip">Primer giro</string>
     <string name="achievement_first_flip_desc">Termina tu primer bloque de concentración.</string>
     <string name="achievement_monk_mode">Modo monje</string>
@@ -221,7 +221,7 @@
     <string name="achievement_level_10">Nivel 10</string>
     <string name="achievement_level_10_desc">Llega al nivel 10.</string>
 
-    <!-- Misiones -->
+    
     <string name="quest_complete_sessions_title">Completa 3 bloques de concentración</string>
     <string name="quest_complete_sessions_desc">Tres pequeñas promesas para ti.</string>
     <string name="quest_try_new_sound_title">Prueba un paisaje sonoro nuevo</string>
@@ -230,7 +230,7 @@
     <string name="quest_low_strikes_desc">Mantén un bloque casi limpio.</string>
     <string name="quest_reward">+%d XP</string>
 
-    <!-- Introducción -->
+    
     <string name="onboarding_skip">Saltar</string>
     <string name="onboarding_next">Siguiente</string>
     <string name="onboarding_start">Empezar a concentrarme</string>
@@ -247,7 +247,7 @@
     <string name="onboarding_demo_done">Eso es. Te está escuchando.</string>
     <string name="onboarding_demo_hint">Una pequeña demo en vivo, sin compromiso.</string>
 
-    <!-- Inicio de sesión -->
+    
     <string name="login_title">Un lugar más tranquilo para concentrarte.</string>
     <string name="login_subtitle">Tu perfil se queda en este móvil.</string>
     <string name="login_name">Nombre</string>
@@ -266,7 +266,7 @@
     <string name="login_welcome">Hola, %1$s</string>
     <string name="login_back">Volver a Hush</string>
 
-    <!-- Notificaciones -->
+    
     <string name="channel_session_ongoing_name">Concentración en curso</string>
     <string name="channel_session_ongoing_desc">Controles discretos mientras corre un bloque.</string>
     <string name="channel_session_alerts_name">Avisos al coger el móvil</string>
@@ -304,7 +304,7 @@
     <string name="notif_resume_text">Pon el móvil boca abajo para retomar el bloque.</string>
     <string name="notif_empty">Hush</string>
 
-    <!-- Compartir -->
+    
     <string name="share_chooser_title">Compartir</string>
     <string name="share_text_week">Esta semana en Hush: %1$s · %2$s concentrado · puntuación media %3$d · %4$s</string>
     <string name="share_text_sound">%1$s de %2$s · https://freesound.org/s/%3$d/</string>
@@ -317,7 +317,7 @@
     <string name="share_card_nothing">Aún no hay sesiones que compartir.</string>
     <string name="share_no_app">Ahora mismo no hay ninguna app para compartir esto.</string>
 
-    <!-- Sin conexión y sincronización -->
+    
     <string name="offline_now">Ahora mismo</string>
     <string name="offline_minutes_ago">hace %d min</string>
     <string name="offline_hours_ago">hace %d h</string>
@@ -330,7 +330,7 @@
     <string name="error_no_network">Estás sin conexión. El contenido guardado sigue aquí.</string>
     <string name="loading">Cargando…</string>
 
-    <!-- Accesibilidad -->
+    
     <string name="a11y_timer_ring">Quedan %1$d minutos, %2$d strikes</string>
     <string name="a11y_timer_ring_clean">Quedan %1$d minutos, sin strikes</string>
     <string name="a11y_grace">Móvil cogido. Quedan %1$d segundos.</string>
@@ -346,7 +346,7 @@
     <string name="a11y_token">Token de emergencia, quedan %1$d</string>
     <string name="a11y_ring_label">Temporizador de concentración</string>
 
-    <!-- Temporizador: pantalla de espera -->
+    
     <string name="timer_idle_title">Un pequeño bloque de calma.</string>
     <string name="timer_idle_sub">Elige un sonido y pon el móvil boca abajo.</string>
     <string name="timer_minutes_caption">minutos</string>
@@ -380,7 +380,7 @@
     <string name="timer_sound_none">Sin paisaje sonoro</string>
     <string name="timer_sound_none_sub">Una habitación en silencio</string>
 
-    <!-- Resumen: textos adicionales -->
+    
     <string name="summary_score_caption">puntuación</string>
     <string name="summary_empty_title">Esa sesión ya no está.</string>
     <string name="summary_empty_body">Puede que se haya eliminado del historial.</string>
@@ -395,7 +395,7 @@
     <string name="summary_share_text">Compartir texto</string>
     <string name="summary_focused_value">%1$d min</string>
 
-    <!-- Historial: textos adicionales -->
+    
     <string name="history_status_completed">Completada</string>
     <string name="history_status_incomplete">Terminada antes</string>
     <string name="history_pickups">Cogidas</string>
@@ -410,7 +410,7 @@
         <item quantity="other">%d sesiones</item>
     </plurals>
 
-    <!-- Perfil: textos adicionales -->
+    
     <string name="profile_screen_ring_level">Nv %1$d</string>
     <string name="profile_screen_stat_value">%1$d</string>
     <string name="profile_screen_achievement_tooltip">%1$s — %2$s</string>
@@ -419,7 +419,7 @@
     <string name="profile_screen_delete_preset">Eliminar preajuste</string>
     <string name="profile_screen_version">Hush %1$s</string>
 
-    <!-- Marca y tarjetas para compartir -->
+    
     <string name="onb_wordmark">HUSH</string>
     <string name="onb_share_this_week">ESTA SEMANA</string>
     <string name="onb_share_focus_block">BLOQUE DE CONCENTRACIÓN</string>
@@ -433,7 +433,7 @@
     <string name="onb_share_planned">%1$d MIN PLANIFICADOS</string>
     <string name="onb_share_footer">Un lugar más tranquilo para concentrarte.</string>
 
-    <!-- Sonidos: textos adicionales -->
+    
     <string name="sounds_detail_link_freesound">Freesound</string>
     <string name="sounds_detail_score_content">Puntuación %1$d</string>
     <string name="sounds_detail_preview_time">%1$s / %2$s</string>
@@ -464,7 +464,7 @@
     <string name="notif_spotify_title">Spotify no se inició</string>
     <string name="notif_spotify_text">Abre la app de Spotify una vez y vuelve a iniciar la sesión.</string>
 
-    <!-- Spotify -->
+    
     <string name="spotify_pill">SPOTIFY</string>
     <string name="timer_start_spotify">Empezar con Spotify</string>
     <string name="timer_mode_spotify">Fuente Spotify · %1$d s de gracia</string>

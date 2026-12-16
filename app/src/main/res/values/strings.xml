@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">Hush</string>
 
-    <!-- Navigation -->
+    
     <string name="nav_timer">Timer</string>
     <string name="nav_sounds">Sounds</string>
     <string name="nav_history">History</string>
     <string name="nav_profile">Profile</string>
 
-    <!-- Common actions -->
+    
     <string name="action_start">Start</string>
     <string name="action_share">Share</string>
     <string name="action_save">Save</string>
@@ -30,7 +30,7 @@
     <string name="action_not_now">Not now</string>
     <string name="action_ok">OK</string>
 
-    <!-- Timer -->
+    
     <string name="timer_focus_label">Focus</string>
     <string name="timer_duration_caption">minutes</string>
     <string name="timer_start">Start focus</string>
@@ -71,7 +71,7 @@
     <string name="timer_no_sound">No sound</string>
     <string name="timer_strict_on">Strict</string>
 
-    <!-- Sounds -->
+    
     <string name="sounds_title">Sounds</string>
     <string name="sounds_subtitle">Curated for deep work</string>
     <string name="sounds_filter_all">All</string>
@@ -95,7 +95,7 @@
     <string name="sounds_tag_separator">%1$s · %2$s</string>
     <string name="sounds_minutes">%d min</string>
 
-    <!-- Sound detail -->
+    
     <string name="detail_by">by %1$s</string>
     <string name="detail_license">Licence: %1$s</string>
     <string name="detail_description">About this sound</string>
@@ -113,7 +113,7 @@
     <string name="detail_score_badge">%d</string>
     <string name="detail_minutes_short">%d min</string>
 
-    <!-- Summary -->
+    
     <string name="summary_title">Focus block</string>
     <string name="summary_held">You held your focus for %1$s.</string>
     <string name="summary_score">Score</string>
@@ -132,7 +132,7 @@
     <string name="summary_strikes_label">%d strikes</string>
     <string name="summary_perfect">A perfect block.</string>
 
-    <!-- History -->
+    
     <string name="history_title">History</string>
     <string name="history_week">This week</string>
     <string name="history_week_minutes">%1$d min</string>
@@ -159,7 +159,7 @@
     <string name="history_days_short">%d days</string>
     <string name="history_score">%d</string>
 
-    <!-- Profile -->
+    
     <string name="profile_title">Profile</string>
     <string name="profile_level">Level %1$d</string>
     <string name="profile_xp_progress">%1$d / %2$d XP</string>
@@ -201,7 +201,7 @@
     <string name="profile_freezes_value">%1$d of 2</string>
     <string name="profile_tokens_value">%1$d</string>
 
-    <!-- Achievements -->
+    
     <string name="achievement_first_flip">First Flip</string>
     <string name="achievement_first_flip_desc">Finish your first focus block.</string>
     <string name="achievement_monk_mode">Monk Mode</string>
@@ -221,7 +221,7 @@
     <string name="achievement_level_10">Level 10</string>
     <string name="achievement_level_10_desc">Reach level 10.</string>
 
-    <!-- Quests -->
+    
     <string name="quest_complete_sessions_title">Complete 3 focus blocks</string>
     <string name="quest_complete_sessions_desc">Three small promises to yourself.</string>
     <string name="quest_try_new_sound_title">Try a new soundscape</string>
@@ -230,7 +230,7 @@
     <string name="quest_low_strikes_desc">Keep one block nearly clean.</string>
     <string name="quest_reward">+%d XP</string>
 
-    <!-- Onboarding -->
+    
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_start">Start focusing</string>
@@ -247,7 +247,7 @@
     <string name="onboarding_demo_done">That\'s it. It\'s listening.</string>
     <string name="onboarding_demo_hint">A small live demo, no commitment.</string>
 
-    <!-- Login -->
+    
     <string name="login_title">A quieter place to focus.</string>
     <string name="login_subtitle">Your profile stays on this phone.</string>
     <string name="login_name">Name</string>
@@ -266,7 +266,7 @@
     <string name="login_welcome">Welcome, %1$s</string>
     <string name="login_back">Back to Hush</string>
 
-    <!-- Notifications -->
+    
     <string name="channel_session_ongoing_name">Focus in progress</string>
     <string name="channel_session_ongoing_desc">Quiet controls while a block is running.</string>
     <string name="channel_session_alerts_name">Pickup alerts</string>
@@ -304,7 +304,7 @@
     <string name="notif_resume_text">Place your phone face-down to pick the block back up.</string>
     <string name="notif_empty">Hush</string>
 
-    <!-- Sharing -->
+    
     <string name="share_chooser_title">Share</string>
     <string name="share_text_week">This week on Hush: %1$s · %2$s focused · avg score %3$d · %4$s</string>
     <plurals name="share_week_sessions">
@@ -328,7 +328,7 @@
     <string name="share_card_nothing">No sessions to share yet.</string>
     <string name="share_no_app">No app can share this right now.</string>
 
-    <!-- Offline and sync -->
+    
     <string name="offline_now">Just now</string>
     <string name="offline_minutes_ago">%d min ago</string>
     <string name="offline_hours_ago">%d h ago</string>
@@ -341,7 +341,7 @@
     <string name="error_no_network">You\'re offline. Cached content is still here.</string>
     <string name="loading">Loading…</string>
 
-    <!-- Accessibility -->
+    
     <string name="a11y_timer_ring">%1$d minutes remaining, %2$d strikes</string>
     <string name="a11y_timer_ring_clean">%1$d minutes remaining, no strikes</string>
     <string name="a11y_grace">Phone lifted. %1$d seconds left.</string>
@@ -360,7 +360,7 @@
     <string name="notif_spotify_title">Spotify did not start</string>
     <string name="notif_spotify_text">Open the Spotify app once, then start the session again.</string>
 
-    <!-- Spotify -->
+    
     <string name="spotify_pill">SPOTIFY</string>
     <string name="timer_start_spotify">Start with Spotify</string>
     <string name="timer_mode_spotify">Spotify source · %1$d s grace</string>

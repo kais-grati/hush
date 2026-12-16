@@ -2,23 +2,30 @@ package com.hush.focus;
 
 import android.app.Application;
 
-import com.hush.focus.app.javaport.JavaAppContainer;
-import com.hush.focus.session.javaport.HushNotifications;
+import com.hush.focus.app.AppContainer;
+import com.hush.focus.session.HushNotifications;
 
-/** Java application root for the final Hush build. */
+/**
+ * Application entry point that initializes app services.
+ */
 public class HushApplication extends Application {
 
-    private JavaAppContainer container;
+    private AppContainer container;
 
+
+
+    /**
+     * Initializes the component and its views.
+     */
     @Override
     public void onCreate() {
         super.onCreate();
-        container = JavaAppContainer.get(this);
+        container = AppContainer.get(this);
         HushNotifications.createChannels(this);
         container.initialize();
     }
 
-    public JavaAppContainer getContainer() {
+    public AppContainer getContainer() {
         return container;
     }
 }
